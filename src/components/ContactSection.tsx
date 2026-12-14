@@ -10,8 +10,39 @@ interface ContactSectionProps {
 
 interface SubmissionSuccess {
   senderEmail: string;
-  deliveryMode: 'smtp' | 'relay' | 'activation-required' | 'saved-with-mailto';
+  deliveryMode: 'smtp' | 'web3forms' | 'relay' | 'activation-required' | 'saved-with-mailto';
   mailtoUrl: string;
+}
+
+async function tryBrowserFormSubmit(
+  senderEmail: string,
+  message: string,
+): Promise<'relay' | 'activation-required' | null> {
+  try {
+    const resp = await fetch(`https://formsubmit.co/ajax/${HARSH_PROFILE.email}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        email: senderEmail,
+        message,
+        _subject: `Portfolio Message from ${senderEmail}`,
+        _template: 'table',
+      }),
+    });
+    const parsed = (await resp.json()) as { success?: string | boolean; message?: string };
+    if (parsed?.success === 'true' || parsed?.success === true) {
+      return 'relay';
+    }
+    if (typeof parsed?.message === 'string' && parsed.message.toLowerCase().includes('activation')) {
+      return 'activation-required';
+    }
+    return null;
+  } catch {
+    return null;
+  }
 }
 
 function GwaliorClock() {
@@ -100,17 +131,32 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
         return;
       }
 
+      let finalMode: SubmissionSuccess['deliveryMode'] = data.deliveryMode;
+      if (finalMode === 'saved-with-mailto' || finalMode === 'activation-required') {
+        const browserAttempt = await tryBrowserFormSubmit(
+          validation.sanitizedEmail,
+          validation.sanitizedMessage,
+        );
+        if (browserAttempt) {
+          finalMode = browserAttempt;
+        }
+      }
+
       setSentResult({
         senderEmail: validation.sanitizedEmail,
-        deliveryMode: data.deliveryMode,
+        deliveryMode: finalMode,
         mailtoUrl: data.mailtoUrl || fallbackMailto,
       });
       setSenderEmail('');
       setMessage('');
     } catch {
+      const browserAttempt = await tryBrowserFormSubmit(
+        validation.sanitizedEmail,
+        validation.sanitizedMessage,
+      );
       setSentResult({
         senderEmail: validation.sanitizedEmail,
-        deliveryMode: 'saved-with-mailto',
+        deliveryMode: browserAttempt || 'saved-with-mailto',
         mailtoUrl: fallbackMailto,
       });
     } finally {
@@ -119,7 +165,9 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
   };
 
   const deliveredDirectly =
-    sentResult?.deliveryMode === 'smtp' || sentResult?.deliveryMode === 'relay';
+    sentResult?.deliveryMode === 'smtp' ||
+    sentResult?.deliveryMode === 'web3forms' ||
+    sentResult?.deliveryMode === 'relay';
 
   return (
     <section id="contact" className="section-cv relative py-12 sm:py-16">

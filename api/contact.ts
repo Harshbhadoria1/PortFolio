@@ -107,6 +107,40 @@ async function trySendViaSmtp(senderEmail: string, message: string): Promise<boo
   return true;
 }
 
+async function trySendViaWeb3Forms(senderEmail: string, message: string): Promise<boolean> {
+  const accessKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
+  if (!accessKey) {
+    return false;
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
+  try {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        access_key: accessKey,
+        subject: `New Portfolio Inquiry from ${senderEmail}`,
+        from_name: 'Harsh Bhadoria Portfolio',
+        email: senderEmail,
+        replyto: senderEmail,
+        message,
+      }),
+      signal: controller.signal,
+    });
+    const parsed = (await response.json()) as { success?: boolean };
+    return Boolean(response.ok && parsed?.success);
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 async function tryRelayViaFormSubmit(
   senderEmail: string,
   message: string,
@@ -159,7 +193,9 @@ export default async function handler(req: any, res: any) {
   }
 
   const forwardedFor = req.headers?.['x-forwarded-for'];
-  const rawIp = Array.isArray(forwardedFor) ? forwardedFor[0] : String(forwardedFor || req.socket?.remoteAddress || 'unknown');
+  const rawIp = Array.isArray(forwardedFor)
+    ? forwardedFor[0]
+    : String(forwardedFor || req.socket?.remoteAddress || 'unknown');
   const clientIp = rawIp.split(',')[0].trim().slice(0, 64);
 
   const now = Date.now();
@@ -208,12 +244,14 @@ export default async function handler(req: any, res: any) {
       ? req.headers.origin
       : 'https://port-folio-gold-eight-66.vercel.app';
 
-  let deliveryMode: 'smtp' | 'relay' | 'activation-required' | 'saved-with-mailto' = 'saved-with-mailto';
+  let deliveryMode: 'smtp' | 'web3forms' | 'relay' | 'activation-required' | 'saved-with-mailto' =
+    'saved-with-mailto';
 
   try {
-    const sentSmtp = await trySendViaSmtp(trimmedEmail, trimmedMessage);
-    if (sentSmtp) {
+    if (await trySendViaSmtp(trimmedEmail, trimmedMessage)) {
       deliveryMode = 'smtp';
+    } else if (await trySendViaWeb3Forms(trimmedEmail, trimmedMessage)) {
+      deliveryMode = 'web3forms';
     } else {
       const relayResult = await tryRelayViaFormSubmit(trimmedEmail, trimmedMessage, originHeader);
       if (relayResult.delivered) {
