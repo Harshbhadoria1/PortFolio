@@ -1,15 +1,15 @@
 # Harsh Bhadoria — Portfolio
 
-Personal portfolio for **Harsh Bhadoria** (Python Data Science, Generative AI & Full Stack MERN Developer from Gwalior, India).
+Personal portfolio website for **Harsh Bhadoria** — Data Analyst, SQL Data Warehousing & Machine Learning Engineer from Gwalior, India.
 
-## Features
-- **Interactive Liquid Glassmorphism UI** with adaptive Silk Aurora canvas & cursor particle trail
-- **Kinetic Louver Preloader** with GPU harmonic signal wave and liquid-filled typography reveal
-- **4–5 Column Filterable Skills Matrix** across AI/ML, Data Science, Python/DSA, Full Stack & DevOps
-- **Featured Projects** (AgriNext, Weather-fm, JeevanMarg) with architecture walkthrough modals
-- **Playable PySnake Arcade** built with Canvas + React
-- **LaTeX-Style Clean Resume** viewer, new-tab view, and direct PDF download
-- **Direct Contact Relay** with Zod-style input sanitization, honeypot & rate limiting via Express
+**Live Site:** [port-folio-gold-eight-66.vercel.app](https://port-folio-gold-eight-66.vercel.app)
+
+## Highlights
+- **Data Analytics & ML Showcase**: Highlights **NetShield AI** (`Network_Security`) and **E-Commerce Data Warehouse** (`Olist_datawarehouse`) with architecture pipeline breakdowns and verified metrics.
+- **Verified Certifications Section**: Filterable showcase of 11 credentials across ServiceNow CSA, Oracle Cloud Infrastructure, MySQL HeatWave, AWS Academy, and NPTEL.
+- **Resume Viewer & PDF Download**: Embedded Data Analyst resume preview alongside direct PDF download (`/Harsh_Bhadoria_Resume.pdf`).
+- **Interactive Skills & Labs**: Filterable skills grid (Analytics & BI, ML/NLP/DL, SQL & DevOps, Python/C++, Web & APIs), gradient descent simulator, and PySnake mini-arcade.
+- **Contact Form & Security**: Serverless `/api/contact` endpoint with input sanitization, honeypot filtering, per-IP rate limiting, Nodemailer SMTP support, and CSP/HSTS headers (`vercel.json`).
 
 ## Local Development
 ```bash
