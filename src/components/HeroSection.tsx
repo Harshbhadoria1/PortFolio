@@ -1,5 +1,6 @@
 import {
   ArrowUpRight,
+  Award,
   Coffee,
   Cpu,
   Database,
@@ -9,7 +10,6 @@ import {
   MapPin,
   Palette,
   RefreshCw,
-  Terminal,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
@@ -213,13 +213,13 @@ export function HeroSection({ onOpenResume, auroraTheme, onChangeTheme }: HeroSe
                 </motion.button>
 
                 <motion.a
-                  href="#playground"
+                  href="#certificates"
                   whileHover={{ scale: 1.04, y: -2 }}
                   whileTap={{ scale: 0.96 }}
                   className="inline-flex items-center gap-2 rounded-xl border border-sky-400/30 bg-sky-500/15 px-4 py-3 text-sm font-semibold text-sky-200 transition-colors hover:bg-sky-500/25 whitespace-nowrap shrink-0"
                 >
-                  <Terminal className="h-4 w-4 text-sky-300" aria-hidden="true" />
-                  Interactive Labs
+                  <Award className="h-4 w-4 text-sky-300" aria-hidden="true" />
+                  Certificates
                 </motion.a>
               </div>
 
