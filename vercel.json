@@ -49,7 +49,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|Harsh_Bhadoria_Resume\\.pdf|resume\\.html).*)",
+      "source": "/((?!api/|assets/|favicon\\.svg|favicon\\.ico|favicon-[^/]+\\.png|apple-touch-icon\\.png|Harsh_Bhadoria_Resume\\.pdf|resume\\.html).*)",
       "destination": "/index.html"
     }
   ]

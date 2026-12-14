@@ -12,6 +12,7 @@ import { Preloader } from './components/Preloader';
 import { PySnakeArcade } from './components/PySnakeArcade';
 import { SkillsMarqueeAndGrid } from './components/SkillsMarqueeAndGrid';
 import { HARSH_PROFILE, type ProjectItem } from './data/portfolioData';
+import { getVisibilityTabTitle } from './utils/portfolioLogic';
 
 const ProjectDetailModal = lazy(() =>
   import('./components/InteractiveModals').then((m) => ({ default: m.ProjectDetailModal })),
@@ -74,6 +75,41 @@ export default function App() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  useEffect(() => {
+    const normalTitle = document.title;
+    let awayTick = 0;
+    let intervalId: number | null = null;
+
+    const clearRotation = () => {
+      if (intervalId !== null) {
+        window.clearInterval(intervalId);
+        intervalId = null;
+      }
+    };
+
+    const syncVisibilityTitle = () => {
+      clearRotation();
+      if (document.hidden) {
+        awayTick = 0;
+        document.title = getVisibilityTabTitle(true, normalTitle, awayTick);
+        intervalId = window.setInterval(() => {
+          awayTick += 1;
+          document.title = getVisibilityTabTitle(true, normalTitle, awayTick);
+        }, 2800);
+      } else {
+        document.title = getVisibilityTabTitle(false, normalTitle);
+      }
+    };
+
+    syncVisibilityTitle();
+    document.addEventListener('visibilitychange', syncVisibilityTitle);
+    return () => {
+      clearRotation();
+      document.removeEventListener('visibilitychange', syncVisibilityTitle);
+      document.title = normalTitle;
+    };
   }, []);
 
   const activeOrbColors = ORB_GRADIENTS[auroraTheme];

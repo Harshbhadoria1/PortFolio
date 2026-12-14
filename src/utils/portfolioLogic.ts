@@ -141,6 +141,23 @@ export function pickDevExcuse(currentIndex: number): { index: number; text: stri
   };
 }
 
+export const AWAY_TAB_TITLES = [
+  '👋 Come back! — Harsh Bhadoria',
+  '✨ Hey, come back! — Portfolio',
+] as const;
+
+export function getVisibilityTabTitle(
+  isHidden: boolean,
+  normalTitle: string,
+  awayTick = 0,
+): string {
+  if (!isHidden) {
+    return normalTitle;
+  }
+  const index = Math.abs(Math.floor(awayTick)) % AWAY_TAB_TITLES.length;
+  return AWAY_TAB_TITLES[index];
+}
+
 export function stepTrainingEpoch(
   state: EpochSimulationState,
   action: 'train' | 'chai' | 'reset',

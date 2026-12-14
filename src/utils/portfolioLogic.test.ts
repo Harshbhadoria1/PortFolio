@@ -6,6 +6,7 @@ import {
   filterSkills,
   formatGwaliorTime,
   getNextBugSquashRank,
+  getVisibilityTabTitle,
   hasInjectionThreat,
   isSafeExternalUrl,
   pickDevExcuse,
@@ -100,4 +101,17 @@ test('pickDevExcuse cycles smoothly and getNextBugSquashRank scales', () => {
 test('formatGwaliorTime returns non-empty IST time string', () => {
   const formatted = formatGwaliorTime(new Date('2026-11-16T10:30:00Z'));
   assert.ok(formatted.length >= 8);
+});
+
+test('getVisibilityTabTitle switches to come-back prompts when hidden and restores normal title', () => {
+  const normal = 'Harsh Bhadoria — Data Analyst & Software Engineer';
+  assert.equal(getVisibilityTabTitle(false, normal, 0), normal);
+  assert.equal(getVisibilityTabTitle(false, normal, 3), normal);
+
+  const awayZero = getVisibilityTabTitle(true, normal, 0);
+  const awayOne = getVisibilityTabTitle(true, normal, 1);
+  assert.ok(awayZero.toLowerCase().includes('come back'));
+  assert.ok(awayOne.toLowerCase().includes('come back'));
+  assert.notEqual(awayZero, awayOne);
+  assert.equal(getVisibilityTabTitle(true, normal, 2), awayZero);
 });
