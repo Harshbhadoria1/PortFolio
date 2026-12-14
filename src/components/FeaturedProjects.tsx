@@ -32,9 +32,9 @@ interface FeaturedProjectsProps {
 
 const PROJECT_FILTERS: { id: ProjectCategory; label: string }[] = [
   { id: 'all', label: 'All Projects' },
-  { id: 'fullstack', label: 'Full Stack MERN' },
-  { id: 'realtime', label: 'Real-Time Systems' },
-  { id: 'frontend', label: 'Creative Frontend' },
+  { id: 'data-ml', label: 'Machine Learning' },
+  { id: 'data-engineering', label: 'Data Warehousing' },
+  { id: 'fullstack', label: 'Web & Full Stack' },
 ];
 
 export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
@@ -47,7 +47,7 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
     lossHistory: [0.92],
     accuracy: 54.2,
     chaiCups: 1,
-    statusNote: 'Epoch 1 initialized. Click "Run Epoch" or feed the model Masala Chai.',
+    statusNote: 'Epoch 1 initialized. Click "Run Epoch" or boost training.',
   });
 
   const [verdictAccepted, setVerdictAccepted] = useState(false);
@@ -64,7 +64,6 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
     setBugCoords({ x: nextX, y: nextY });
   };
 
-  // Build SVG polyline points for live ML loss curve (high loss near top y=14, low loss near bottom y=84)
   const lossPoints = mlSim.lossHistory
     .map((loss, idx) => {
       const denom = Math.max(1, mlSim.lossHistory.length - 1);
@@ -81,14 +80,14 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
           <div>
             <p className="font-mono text-xs text-emerald-300">Featured Projects</p>
             <h2 className="font-hero mt-2 text-3xl font-extrabold tracking-tight text-white text-balance sm:text-4xl lg:text-[2.65rem]">
-              Shipped products with clean{' '}
+              Data pipelines,{' '}
               <span className="font-editorial shimmer-text text-4xl font-normal italic sm:text-5xl">
-                interfaces
+                ML models
               </span>{' '}
-              &amp; real-time impact.
+              &amp; production builds.
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
-              Inspect architecture pipelines inside any project modal or launch live Vercel deployments directly.
+              Inspect architecture pipelines inside any project card or jump straight to the GitHub repository.
             </p>
           </div>
 
@@ -124,7 +123,6 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
           </div>
         </div>
 
-        {/* Dynamic Bento Grid */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {filteredProjects.map((project) => {
             const isHeroBento = project.featuredWide && activeFilter === 'all';
@@ -182,25 +180,25 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
                       View Project
                     </button>
 
-                    {project.liveUrl ? (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-200 transition-all hover:scale-[1.02] hover:border-emerald-300/45 hover:text-white active:scale-[0.97] whitespace-nowrap shrink-0"
+                    >
+                      <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                      GitHub Repo
+                    </a>
+
+                    {project.liveUrl && (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-sky-400 px-4 py-2 text-xs font-bold text-slate-950 transition-all hover:scale-[1.02] hover:opacity-95 active:scale-[0.97] whitespace-nowrap shrink-0"
                       >
-                        See Live Demo
+                        Live Demo
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                    ) : (
-                      <a
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-200 transition-all hover:scale-[1.02] hover:border-emerald-300/45 hover:text-white active:scale-[0.97] whitespace-nowrap shrink-0"
-                      >
-                        <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                        Source Code
                       </a>
                     )}
                   </div>
@@ -210,7 +208,7 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
                   <div className="mt-6 flex flex-col justify-between rounded-2xl border border-white/10 bg-slate-950/75 p-5 lg:col-span-5 lg:mt-0">
                     <div>
                       <p className="font-mono text-[11px] uppercase tracking-wider text-emerald-300">
-                        System Architecture Blueprint
+                        Pipeline Architecture
                       </p>
                       <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                         {project.architectureFlow.map((node, idx) => (
@@ -242,28 +240,26 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
           })}
         </div>
 
-        {/* Dedicated Interactive AI & Code Playground */}
         <div id="playground" className="mt-14 scroll-mt-24">
           <div className="mb-8">
-            <p className="font-mono text-xs text-amber-300">Interactive Playground</p>
+            <p className="font-mono text-xs text-amber-300">Interactive Labs</p>
             <h2 className="font-hero mt-2 text-3xl font-extrabold tracking-tight text-white text-balance sm:text-4xl">
-              Don&apos;t just read my resume —{' '}
+              Explore live{' '}
               <span className="font-editorial shimmer-text text-4xl font-normal italic sm:text-5xl">
-                play
+                simulations
               </span>{' '}
-              with my mini-labs.
+              &amp; mini-tools.
             </h2>
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Lab 1: Python ML Epoch & Chai Loss Simulator */}
             <div className="glass-surface flex flex-col justify-between rounded-3xl p-6 sm:p-7 lg:col-span-5">
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <p className="font-mono text-xs text-sky-300">ML Training Simulator</p>
                     <h3 className="font-display mt-1 text-xl font-bold text-white">
-                      Chai-Powered Gradient Descent
+                      Gradient Descent Tracker
                     </h3>
                   </div>
                   <button
@@ -276,7 +272,6 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
                   </button>
                 </div>
 
-                {/* Live Loss SVG Chart */}
                 <div className="mt-4 rounded-2xl border border-white/10 bg-slate-950/75 p-4">
                   <div className="flex items-center justify-between font-mono text-xs text-slate-400">
                     <span>Epoch {mlSim.epoch}</span>
@@ -320,7 +315,6 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
               </div>
             </div>
 
-            {/* Lab 2: Weather-fm Mood Matcher */}
             <div className="glass-surface flex flex-col justify-between rounded-3xl p-6 sm:p-7 lg:col-span-4">
               <div>
                 <div className="flex items-center justify-between gap-3">
@@ -393,7 +387,6 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
               </div>
             </div>
 
-            {/* Lab 3: Squash the Prod Bug Arcade */}
             <div className="glass-surface flex flex-col justify-between rounded-3xl p-6 sm:p-7 lg:col-span-3">
               <div className="flex items-center justify-between gap-2">
                 <div>
@@ -437,26 +430,25 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
 
               <p className="mt-3 flex items-center gap-1.5 text-xs text-slate-400">
                 <Sparkles className="h-3.5 w-3.5 text-sky-300 shrink-0" aria-hidden="true" />
-                Click fast before the demo!
+                Catch the bug before deployment!
               </p>
             </div>
           </div>
 
-          {/* Playful Recruiter Verdict Widget */}
           <div className="glass-surface mt-6 flex flex-col justify-between gap-4 rounded-3xl p-6 sm:flex-row sm:items-center sm:px-8">
             <div>
-              <p className="font-mono text-xs text-emerald-300">Recruiter Decision Engine</p>
+              <p className="font-mono text-xs text-emerald-300">Quick Connect</p>
               <h3 className="font-display mt-1 text-xl font-bold text-white">
                 {verdictAccepted
-                  ? 'Excellent choice — 100% of neural layers in Gwalior approve!'
-                  : 'Should we invite Harsh Bhadoria for an interview?'}
+                  ? 'Great — scroll down to send a quick note or schedule a chat!'
+                  : 'Looking for a Data Analyst or ML & Full Stack Intern/Engineer?'}
               </h3>
               <p className="mt-1 text-xs text-slate-400">
                 {verdictAccepted
-                  ? 'Jump straight to the Gmail card below and send your first hello.'
+                  ? 'You can message directly via Gmail, Phone, or LinkedIn below.'
                   : dodgeAttempts > 0
-                    ? 'Plot twist: "Maybe Later" politely transformed into a solid Yes.'
-                    : 'Zero overfitting guaranteed. Backed by Pandas, GenAI, React & chai.'}
+                    ? 'Glad you reconsidered — let us connect and build something solid.'
+                    : 'Backed by SQL Data Warehousing, MLflow pipelines & Python analytics.'}
               </p>
             </div>
 
@@ -466,7 +458,7 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
                   href="#contact"
                   className="inline-flex items-center gap-2 rounded-xl bg-emerald-400 px-5 py-2.5 text-xs font-bold text-slate-950 transition-colors hover:bg-emerald-300"
                 >
-                  Open Gmail Form
+                  Open Contact Form
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               ) : (
@@ -492,7 +484,7 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
                     }}
                     className="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-slate-300 transition-colors hover:border-emerald-300/40 hover:text-white cursor-pointer"
                   >
-                    {dodgeAttempts === 0 ? 'Maybe Later' : 'Okay fine, Yes!'}
+                    {dodgeAttempts === 0 ? 'Maybe Later' : 'Okay, Let us Talk'}
                   </motion.button>
                 </>
               )}

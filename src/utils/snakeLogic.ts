@@ -131,7 +131,6 @@ export function stepSnakeGame(
           : head.y,
   };
 
-  // Wall collision check
   if (
     nextHead.x < 0 ||
     nextHead.x >= state.cols ||
@@ -149,7 +148,6 @@ export function stepSnakeGame(
   }
 
   const willEat = nextHead.x === state.food.x && nextHead.y === state.food.y;
-  // Exclude tail cell when checking self-collision unless growing
   const bodyToCheck = willEat ? state.snake : state.snake.slice(0, -1);
   const hitSelf = bodyToCheck.some((seg) => seg.x === nextHead.x && seg.y === nextHead.y);
 

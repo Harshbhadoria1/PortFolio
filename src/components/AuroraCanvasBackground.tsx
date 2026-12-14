@@ -88,7 +88,6 @@ export function AuroraCanvasBackground({ theme }: AuroraCanvasBackgroundProps) {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isFinePointer = window.matchMedia('(pointer: fine)').matches;
 
-    // Render soft aurora at 0.5x internal scale for 4x lower pixel fill cost
     const SCALE = 0.5;
     let cssWidth = window.innerWidth;
     let cssHeight = window.innerHeight;
@@ -144,7 +143,7 @@ export function AuroraCanvasBackground({ theme }: AuroraCanvasBackgroundProps) {
         octx.fillStyle = '#05050A';
         octx.fillRect(0, 0, width, height);
         octx.fillStyle = PALETTES[themeName].dot;
-        const step = 28; // matches 56px in CSS space
+        const step = 28;
         for (let x = 12; x < width; x += step) {
           for (let y = 12; y < height; y += step) {
             octx.fillRect(x, y, 1, 1);
@@ -237,7 +236,6 @@ export function AuroraCanvasBackground({ theme }: AuroraCanvasBackgroundProps) {
         return;
       }
 
-      // Run at ~60fps when cursor trail is active, and throttle smoothly to ~28fps when idle
       const hasTrail = trailParticles.length > 0;
       const minInterval = hasTrail ? 16 : 34;
       if (lastDrawTime !== 0 && now - lastDrawTime < minInterval) {
@@ -257,15 +255,12 @@ export function AuroraCanvasBackground({ theme }: AuroraCanvasBackgroundProps) {
         pointer.y += (pointer.targetY - pointer.y) * 0.1;
       }
 
-      // 1. Pre-baked obsidian base + dot matrix (single blit, zero loops)
       ctx.drawImage(getDotLayer(currentTheme), 0, 0);
 
-      // 2. Flowing Silk Aurora Ribbons (3 ribbons at 0.5x scale)
       drawRibbon(height * 0.22, 32, 0.0052, 0.85, palette.c2, 175);
       drawRibbon(height * 0.44, 34, 0.0042, -0.7, palette.c1, 180);
       drawRibbon(height * 0.70, 26, 0.0062, 0.65, palette.c3, 155);
 
-      // 3. Drifting Luminous Stardust Motes (zero save/restore)
       ctx.fillStyle = palette.mote;
       for (const m of motes) {
         const px = ((m.x * width + Math.sin(t * m.speed + m.phase) * 14) + width) % width;
@@ -277,7 +272,6 @@ export function AuroraCanvasBackground({ theme }: AuroraCanvasBackgroundProps) {
       }
       ctx.globalAlpha = 1;
 
-      // 4. Interactive Pointer Prismatic Halo
       const halo = ctx.createRadialGradient(pointer.x, pointer.y, 4, pointer.x, pointer.y, 160);
       halo.addColorStop(0, palette.c3);
       halo.addColorStop(1, 'rgba(5, 5, 10, 0)');
@@ -289,7 +283,6 @@ export function AuroraCanvasBackground({ theme }: AuroraCanvasBackgroundProps) {
         320,
       );
 
-      // 5. Sprite-Cached Cursor Trail Particles (zero shadowBlur!)
       if (hasTrail) {
         const sprites = getSpritesForTheme(currentTheme);
         for (let i = trailParticles.length - 1; i >= 0; i--) {

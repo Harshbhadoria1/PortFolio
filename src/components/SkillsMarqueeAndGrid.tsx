@@ -5,37 +5,38 @@ import { filterSkills } from '../utils/portfolioLogic';
 import { SkillLogo } from './SkillLogos';
 
 const SKILL_TABS: { id: SkillCategory; label: string }[] = [
-  { id: 'all', label: 'All (24)' },
-  { id: 'ai-ml', label: 'AI, ML & GenAI' },
-  { id: 'data-science', label: 'Data Science & Analytics' },
-  { id: 'python-dsa', label: 'Python & DSA' },
-  { id: 'fullstack', label: 'Full Stack Web' },
-  { id: 'databases-devops', label: 'Databases & DevOps' },
+  { id: 'all', label: `All (${SKILLS_DATA.length})` },
+  { id: 'analytics-bi', label: 'Analytics & BI' },
+  { id: 'ml-dl', label: 'ML, NLP & DL' },
+  { id: 'databases-devops', label: 'SQL & DevOps' },
+  { id: 'python-dsa', label: 'Python, C++ & DSA' },
+  { id: 'fullstack', label: 'Web & APIs' },
 ];
 
 const MARQUEE_LOGOS: { id: string; label: string }[] = [
-  { id: 'genai', label: 'GenAI' },
-  { id: 'ml', label: 'Machine Learning' },
   { id: 'python', label: 'Python' },
+  { id: 'mysql', label: 'SQL & MySQL' },
+  { id: 'powerbi', label: 'Power BI' },
+  { id: 'excel', label: 'Excel' },
   { id: 'pandas', label: 'Pandas' },
   { id: 'numpy', label: 'NumPy' },
+  { id: 'xgboost', label: 'XGBoost' },
+  { id: 'mlflow', label: 'MLflow' },
   { id: 'sklearn', label: 'Scikit-learn' },
-  { id: 'matplotlib', label: 'Matplotlib & Seaborn' },
-  { id: 'fastapi', label: 'FastAPI' },
-  { id: 'flask-streamlit', label: 'Streamlit & Flask' },
-  { id: 'dsa', label: 'DSA' },
-  { id: 'react', label: 'React.js' },
-  { id: 'nodejs', label: 'Node.js & Express' },
+  { id: 'ml', label: 'Machine Learning' },
+  { id: 'nlp', label: 'NLP' },
+  { id: 'dl', label: 'Deep Learning' },
+  { id: 'cpp', label: 'C++' },
+  { id: 'c', label: 'C' },
   { id: 'postgresql', label: 'PostgreSQL' },
-  { id: 'mysql', label: 'MySQL' },
   { id: 'mongodb', label: 'MongoDB' },
   { id: 'docker', label: 'Docker' },
-  { id: 'git-github', label: 'Git & GitHub' },
+  { id: 'react', label: 'React.js' },
 ];
 
 export function SkillsMarqueeAndGrid() {
   const [activeCategory, setActiveCategory] = useState<SkillCategory>('all');
-  const [selectedSkillId, setSelectedSkillId] = useState<string>('genai');
+  const [selectedSkillId, setSelectedSkillId] = useState<string>('python');
 
   const visibleSkills = filterSkills(SKILLS_DATA, activeCategory);
   const activeSkill =
@@ -43,7 +44,6 @@ export function SkillsMarqueeAndGrid() {
 
   return (
     <section id="skills" className="section-cv relative py-10 sm:py-16">
-      {/* Kinetic Logo Marquee Divider */}
       <div className="mb-10 overflow-hidden border-y border-white/10 bg-slate-950/75 py-3">
         <div className="animate-marquee flex w-max items-center gap-8 whitespace-nowrap font-mono text-xs text-slate-200 will-change-transform">
           {[...MARQUEE_LOGOS, ...MARQUEE_LOGOS].map((item, idx) => (
@@ -53,7 +53,7 @@ export function SkillsMarqueeAndGrid() {
               </span>
               <span>{item.label}</span>
               <span aria-hidden="true" className="ml-4 text-emerald-400/75">
-                /
+                ·
               </span>
             </span>
           ))}
@@ -63,20 +63,19 @@ export function SkillsMarqueeAndGrid() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 2xl:max-w-[1440px]">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-mono text-xs text-emerald-300">Technical Arsenal · Compact 5-Column Grid</p>
+            <p className="font-mono text-xs text-emerald-300">Technical Skills &amp; Core Competencies</p>
             <h2 className="font-hero mt-1.5 text-3xl font-extrabold tracking-tight text-white text-balance sm:text-4xl">
-              Python{' '}
+              Data{' '}
               <span className="font-editorial shimmer-text text-4xl font-normal italic sm:text-5xl">
-                Data Science
+                Analytics
               </span>
-              , GenAI &amp; Dockerized Craft.
+              , SQL Warehousing &amp; ML Engineering.
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
-              Hover or tap any skill card across the 4-to-5 column grid to inspect my honest engineering note in the live spotlight.
+              Hover or tap any skill card to view the tools, methods, and production workflows I use across projects.
             </p>
           </div>
 
-          {/* Interactive Selected Skill Spotlight */}
           {activeSkill && (
             <div
               key={activeSkill.id}
@@ -100,7 +99,6 @@ export function SkillsMarqueeAndGrid() {
           )}
         </div>
 
-        {/* Interactive Category Tabs */}
         <div
           role="tablist"
           aria-label="Filter Skills by Category"
@@ -132,7 +130,6 @@ export function SkillsMarqueeAndGrid() {
           })}
         </div>
 
-        {/* Ultra-Compact 4-to-5 Column Kinetic Glass Skills Grid (Mobile 2 -> Tablet 3 -> Laptop 4 -> PC/TV 5) */}
         <div
           data-testid="skills-grid"
           className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5"
@@ -164,6 +161,20 @@ export function SkillsMarqueeAndGrid() {
               </button>
             );
           })}
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+          <span className="font-mono text-emerald-300">Core Competencies:</span>
+          {['Leadership', 'Communication', 'Teamwork', 'Critical Thinking', 'Problem Solving'].map(
+            (competency) => (
+              <span
+                key={competency}
+                className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-slate-200"
+              >
+                {competency}
+              </span>
+            ),
+          )}
         </div>
       </div>
     </section>

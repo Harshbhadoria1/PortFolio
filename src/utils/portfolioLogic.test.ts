@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PROJECTS_DATA, SKILLS_DATA } from '../data/portfolioData';
+import { CERTIFICATES_DATA, PROJECTS_DATA, SKILLS_DATA } from '../data/portfolioData';
 import {
   filterProjects,
   filterSkills,
@@ -14,27 +14,33 @@ import {
   validateContactForm,
 } from './portfolioLogic';
 
-test('filterSkills filters Python Data Science, AI/ML, and DevOps categories cleanly', () => {
+test('filterSkills filters Analytics & BI, ML/DL, and Databases/DevOps categories cleanly', () => {
   const all = filterSkills(SKILLS_DATA, 'all');
   assert.equal(all.length, SKILLS_DATA.length);
 
-  const aiMl = filterSkills(SKILLS_DATA, 'ai-ml');
-  assert.ok(aiMl.some((s) => s.id === 'genai'));
-  assert.ok(aiMl.every((s) => s.category === 'ai-ml'));
+  const analytics = filterSkills(SKILLS_DATA, 'analytics-bi');
+  assert.ok(analytics.some((s) => s.id === 'powerbi'));
+  assert.ok(analytics.some((s) => s.id === 'pandas'));
+  assert.ok(analytics.every((s) => s.category === 'analytics-bi'));
 
-  const ds = filterSkills(SKILLS_DATA, 'data-science');
-  assert.ok(ds.some((s) => s.id === 'pandas'));
-  assert.ok(ds.some((s) => s.id === 'numpy'));
+  const ml = filterSkills(SKILLS_DATA, 'ml-dl');
+  assert.ok(ml.some((s) => s.id === 'xgboost'));
+  assert.ok(ml.some((s) => s.id === 'mlflow'));
 
   const devops = filterSkills(SKILLS_DATA, 'databases-devops');
   assert.ok(devops.some((s) => s.id === 'docker'));
-  assert.ok(devops.some((s) => s.id === 'postgresql'));
+  assert.ok(devops.some((s) => s.id === 'mysql'));
 });
 
-test('filterProjects filters accurately without mutating source', () => {
-  const fullstack = filterProjects(PROJECTS_DATA, 'fullstack');
-  assert.ok(fullstack.some((p) => p.id === 'agrinext'));
-  assert.ok(fullstack.every((p) => p.category === 'fullstack'));
+test('filterProjects filters accurately and certificates are populated', () => {
+  const dataMl = filterProjects(PROJECTS_DATA, 'data-ml');
+  assert.ok(dataMl.some((p) => p.id === 'netshield'));
+  assert.ok(dataMl.every((p) => p.category === 'data-ml'));
+
+  const dataEng = filterProjects(PROJECTS_DATA, 'data-engineering');
+  assert.ok(dataEng.some((p) => p.id === 'olist-dw'));
+
+  assert.ok(CERTIFICATES_DATA.length >= 10);
 });
 
 test('validateContactForm rejects invalid email, short messages, and injection threats', () => {
@@ -53,12 +59,12 @@ test('validateContactForm rejects invalid email, short messages, and injection t
   assert.equal(hasInjectionThreat('javascript:alert(1)'), true);
   assert.equal(hasInjectionThreat('{"$ne": null}'), true);
   assert.equal(sanitizeTextInput('<b>Hello</b>\0 World'), 'Hello World');
-  assert.equal(isSafeExternalUrl('https://agrinext-frontend.vercel.app'), true);
+  assert.equal(isSafeExternalUrl('https://github.com/Harshbhadoria1/Network_Security'), true);
   assert.equal(isSafeExternalUrl('/Harsh_Bhadoria_Resume.pdf'), true);
   assert.equal(isSafeExternalUrl('javascript:alert(1)'), false);
   assert.equal(isSafeExternalUrl('//evil.example.com'), false);
 
-  const validResult = validateContactForm('recruiter@company.com', 'Loved AgriNext, let us connect!');
+  const validResult = validateContactForm('recruiter@company.com', 'Loved NetShield AI, let us connect!');
   assert.equal(validResult.valid, true);
   assert.equal(validResult.sanitizedEmail, 'recruiter@company.com');
   assert.deepEqual(validResult.errors, {});

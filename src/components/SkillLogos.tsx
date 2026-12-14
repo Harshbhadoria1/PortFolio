@@ -15,6 +15,22 @@ export function SkillLogo({ id }: { id: string }): ReactNode {
           />
         </svg>
       );
+    case 'powerbi':
+      return (
+        <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
+          <rect x="5" y="17" width="4.5" height="10" rx="1.2" fill="#D97706" />
+          <rect x="11" y="12" width="4.5" height="15" rx="1.2" fill="#F59E0B" />
+          <rect x="17" y="8" width="4.5" height="19" rx="1.2" fill="#FBBF24" />
+          <rect x="23" y="4" width="4.5" height="23" rx="1.2" fill="#FDE68A" />
+        </svg>
+      );
+    case 'excel':
+      return (
+        <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
+          <rect x="4" y="4" width="24" height="24" rx="4" fill="#166534" stroke="#4ADE80" strokeWidth="1.2" />
+          <path d="M10.5 10.5L21.5 21.5M21.5 10.5L10.5 21.5" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" />
+        </svg>
+      );
     case 'pandas':
       return (
         <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
@@ -44,22 +60,29 @@ export function SkillLogo({ id }: { id: string }): ReactNode {
           <path d="M12 18c2-4 5-5 9-5" stroke="#fff" strokeWidth="1.8" fill="none" strokeLinecap="round" />
         </svg>
       );
-    case 'genai':
+    case 'xgboost':
       return (
         <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
-          <defs>
-            <linearGradient id="genaiGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#34D399" />
-              <stop offset="50%" stopColor="#38BDF8" />
-              <stop offset="100%" stopColor="#A78BFA" />
-            </linearGradient>
-          </defs>
-          <path
-            fill="url(#genaiGrad)"
-            d="M16 3l2.9 8.1L27 14l-8.1 2.9L16 25l-2.9-8.1L5 14l8.1-2.9L16 3z"
-          />
-          <circle cx="25" cy="7" r="2" fill="#FBBF24" />
-          <circle cx="7" cy="24" r="1.6" fill="#38BDF8" />
+          <rect x="4" y="4" width="24" height="24" rx="6" fill="#0F172A" stroke="#38BDF8" strokeWidth="1.4" />
+          <path d="M10 10l12 12M22 10L10 22" stroke="#34D399" strokeWidth="2.4" strokeLinecap="round" />
+          <circle cx="16" cy="16" r="2.5" fill="#FBBF24" />
+        </svg>
+      );
+    case 'mlflow':
+      return (
+        <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
+          <circle cx="16" cy="16" r="11.5" fill="none" stroke="#38BDF8" strokeWidth="2" />
+          <path d="M10 19c2-6 5-9 10-9" stroke="#34D399" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+          <circle cx="20" cy="10" r="2.4" fill="#FBBF24" />
+          <circle cx="10" cy="19" r="2.2" fill="#38BDF8" />
+        </svg>
+      );
+    case 'nlp':
+      return (
+        <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
+          <rect x="4" y="6" width="24" height="17" rx="4" fill="#1E293B" stroke="#38BDF8" strokeWidth="1.5" />
+          <path d="M9 12h14M9 16h9" stroke="#34D399" strokeWidth="2" strokeLinecap="round" />
+          <path d="M11 23l-2 4 5-4" fill="#1E293B" stroke="#38BDF8" strokeWidth="1.2" />
         </svg>
       );
     case 'ml':
@@ -85,15 +108,6 @@ export function SkillLogo({ id }: { id: string }): ReactNode {
           <path d="M9 12h4.5M9 20h4.5M18.5 14H23M18.5 18H23" stroke="#FBBF24" strokeWidth="1.5" />
         </svg>
       );
-    case 'data-science':
-      return (
-        <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
-          <rect x="4" y="5" width="24" height="22" rx="4" fill="rgba(56,189,248,0.14)" stroke="#38BDF8" strokeWidth="1.6" />
-          <path d="M8 21l5-6 4 3 7-8" stroke="#34D399" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="13" cy="15" r="2" fill="#FBBF24" />
-          <circle cx="24" cy="10" r="2" fill="#FBBF24" />
-        </svg>
-      );
     case 'data-analytics':
       return (
         <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
@@ -113,41 +127,11 @@ export function SkillLogo({ id }: { id: string }): ReactNode {
           <path d="M16 16L6 14A11 11 0 0111 6.2z" fill="#34D399" fillOpacity="0.85" />
         </svg>
       );
-    case 'scipy-plotly':
-      return (
-        <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
-          <path
-            d="M4 21c3.5-8 7-11 12-11s8.5 3 12 11"
-            stroke="#38BDF8"
-            strokeWidth="2.4"
-            fill="none"
-            strokeLinecap="round"
-          />
-          <circle cx="10" cy="12" r="2.2" fill="#FBBF24" />
-          <circle cx="16" cy="10" r="2.4" fill="#34D399" />
-          <circle cx="22" cy="13" r="2.2" fill="#A78BFA" />
-          <line x1="4" y1="24" x2="28" y2="24" stroke="#64748B" strokeWidth="1.5" />
-        </svg>
-      );
     case 'fastapi':
       return (
         <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
           <circle cx="16" cy="16" r="12" fill="#059669" />
           <path fill="#fff" d="M17.5 6.5L10 17h5.6l-1.1 8.5L22 15h-5.6l1.1-8.5z" />
-        </svg>
-      );
-    case 'flask-streamlit':
-      return (
-        <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
-          <path
-            d="M13 5h6M14 5v6.5L7.5 23.5A2.5 2.5 0 009.7 27h12.6a2.5 2.5 0 002.2-3.5L18 11.5V5"
-            stroke="#E2E8F0"
-            strokeWidth="2"
-            fill="none"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path d="M9.6 21h12.8l1.4 2.7a1.5 1.5 0 01-1.3 2.3H9.5a1.5 1.5 0 01-1.3-2.3L9.6 21z" fill="#FF4B4B" />
         </svg>
       );
     case 'dsa':
@@ -180,6 +164,23 @@ export function SkillLogo({ id }: { id: string }): ReactNode {
             fontFamily="monospace"
           >
             C++
+          </text>
+        </svg>
+      );
+    case 'c':
+      return (
+        <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
+          <polygon points="16,3 27.5,9.5 27.5,22.5 16,29 4.5,22.5 4.5,9.5" fill="#2563EB" />
+          <text
+            x="16"
+            y="20"
+            textAnchor="middle"
+            fill="#fff"
+            fontSize="13"
+            fontWeight="800"
+            fontFamily="monospace"
+          >
+            C
           </text>
         </svg>
       );
@@ -225,32 +226,6 @@ export function SkillLogo({ id }: { id: string }): ReactNode {
           >
             JS
           </text>
-        </svg>
-      );
-    case 'javascript':
-      return (
-        <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
-          <rect x="4" y="4" width="24" height="24" rx="4" fill="#F7DF1E" />
-          <text
-            x="19"
-            y="24"
-            textAnchor="middle"
-            fill="#0F172A"
-            fontSize="12"
-            fontWeight="900"
-            fontFamily="sans-serif"
-          >
-            JS
-          </text>
-        </svg>
-      );
-    case 'html-css':
-      return (
-        <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
-          <path
-            fill="#38BDF8"
-            d="M16 9c-3.6 0-5.8 1.8-6.6 5.4 1.3-1.8 2.8-2.4 4.6-2 1 .2 1.7.9 2.5 1.7 1.3 1.3 2.8 2.8 6 2.8 3.6 0 5.8-1.8 6.6-5.4-1.3 1.8-2.8 2.4-4.6 2-1-.2-1.7-.9-2.5-1.7C20.7 10.5 19.2 9 16 9zm-6.5 8c-3.6 0-5.8 1.8-6.6 5.4 1.3-1.8 2.8-2.4 4.6-2 1 .2 1.7.9 2.5 1.7 1.3 1.3 2.8 2.8 6 2.8 3.6 0 5.8-1.8 6.6-5.4-1.3 1.8-2.8 2.4-4.6 2-1-.2-1.7-.9-2.5-1.7-1.3-1.3-2.8-2.8-6-2.8z"
-          />
         </svg>
       );
     case 'mysql':

@@ -12,7 +12,6 @@ test('snake engine prevents 180-degree self-reversal and advances cleanly', () =
   assert.equal(isOppositeDirection('RIGHT', 'LEFT'), true);
   assert.equal(isOppositeDirection('RIGHT', 'UP'), false);
 
-  // Attempting to reverse directly LEFT while moving RIGHT is ignored
   const reversed = queueSnakeDirection(initial, 'LEFT');
   assert.equal(reversed.pendingDirection, 'RIGHT');
 
@@ -39,7 +38,6 @@ test('snake grows and scores points when eating food, and ends on wall collision
   assert.equal(nextState.foodsEaten, 1);
   assert.equal(nextState.snake.length, state.snake.length + 1);
 
-  // Place snake head at right wall facing RIGHT -> next step triggers gameover
   const atWall = {
     ...nextState,
     snake: [

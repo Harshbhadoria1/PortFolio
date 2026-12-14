@@ -53,7 +53,6 @@ export function PySnakeArcade() {
       try {
         window.localStorage.setItem('harsh_pysnake_best', String(next));
       } catch {
-        // Ignore storage errors in sandboxed iframes
       }
       return next;
     });
@@ -88,7 +87,6 @@ export function PySnakeArcade() {
     });
   }, []);
 
-  // Keyboard listener: active only when playing/paused and never hijacks page scroll otherwise
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -125,7 +123,6 @@ export function PySnakeArcade() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [handleTurn, togglePause]);
 
-  // Simulation + on-demand Canvas 2D renderer (stops rAF loop completely when idle/gameover)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -181,11 +178,9 @@ export function PySnakeArcade() {
       const cellW = w / activeState.cols;
       const cellH = h / activeState.rows;
 
-      // Clear background
       ctx.fillStyle = '#050814';
       ctx.fillRect(0, 0, w, h);
 
-      // Subtle data-grid dots
       ctx.fillStyle = 'rgba(148, 163, 184, 0.11)';
       for (let gx = 0; gx < activeState.cols; gx += 1) {
         for (let gy = 0; gy < activeState.rows; gy += 1) {
@@ -193,7 +188,6 @@ export function PySnakeArcade() {
         }
       }
 
-      // Draw Food orb
       const fx = (activeState.food.x + 0.5) * cellW;
       const fy = (activeState.food.y + 0.5) * cellH;
       const pulse = activeState.status === 'playing' ? 0.85 + Math.sin(now * 0.008) * 0.16 : 0.92;
@@ -217,7 +211,6 @@ export function PySnakeArcade() {
       ctx.arc(fx, fy, radius, 0, Math.PI * 2);
       ctx.fill();
 
-      // Update & draw burst particles
       const alive: BurstParticle[] = [];
       for (const p of particlesRef.current) {
         p.x += p.vx;
@@ -235,7 +228,6 @@ export function PySnakeArcade() {
       ctx.globalAlpha = 1;
       particlesRef.current = alive;
 
-      // Draw Snake body segments
       activeState.snake.forEach((seg, idx) => {
         const pad = Math.min(cellW, cellH) * 0.1;
         const sx = seg.x * cellW + pad;

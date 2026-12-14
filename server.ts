@@ -73,7 +73,6 @@ interface StoredInquiry {
 const PORT = Number(process.env.PORT || 3000);
 const INQUIRIES_FILE = path.resolve(process.cwd(), '.data', 'inquiries.json');
 
-// Sliding-window rate limiter per IP for /api/contact (max 6 requests per 60s)
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX_REQUESTS = 6;
 const ipRequestLog = new Map<string, number[]>();
@@ -229,7 +228,6 @@ async function startServer() {
   });
 
   app.post('/api/contact', contactRateLimiter, async (req, res) => {
-    // Reject automated bots filling hidden honeypot field
     if (typeof req.body?.honeypot === 'string' && req.body.honeypot.trim().length > 0) {
       res.status(400).json({ ok: false, error: 'Automated submission blocked.' });
       return;

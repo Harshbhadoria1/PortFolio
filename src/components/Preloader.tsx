@@ -7,9 +7,9 @@ interface PreloaderProps {
 }
 
 const CHAPTERS = [
-  '01. Python & Data Science',
-  '02. Generative AI & Machine Learning',
-  '03. Full Stack MERN Engineering',
+  '01. Data Analytics & Power BI',
+  '02. SQL Warehousing & ETL Pipelines',
+  '03. Machine Learning & Full Stack',
 ];
 
 const WAVE_BARS = [
@@ -102,17 +102,13 @@ export function Preloader({ onFinish }: PreloaderProps) {
   return (
     <div
       role="dialog"
-      aria-label="Kinetic Louver Preloader"
+      aria-label="Portfolio intro screen"
       onClick={triggerEnter}
       className={`fixed inset-0 z-50 cursor-pointer select-none overflow-hidden ${
         parting ? 'pointer-events-none' : ''
       }`}
     >
-      {/* 4-Column Architectural Stage Louvers (Lift sequentially on reveal) */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 grid grid-cols-4"
-      >
+      <div aria-hidden="true" className="absolute inset-0 grid grid-cols-4">
         {LOUVER_COLUMNS.map((col) => (
           <motion.div
             key={col}
@@ -130,13 +126,11 @@ export function Preloader({ onFinish }: PreloaderProps) {
         ))}
       </div>
 
-      {/* Foreground Typographic & Harmonic Signal Stage */}
       <motion.div
         animate={{ opacity: parting ? 0 : 1, y: parting ? -14 : 0 }}
         transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
         className="relative z-10 flex h-full w-full flex-col justify-between px-6 py-8 sm:px-12 sm:py-10"
       >
-        {/* Top Bar: Quiet Identity & Tabular Percentage */}
         <div className="flex items-center justify-between gap-4">
           <span className="text-xs font-medium tracking-wide text-slate-400">
             {HARSH_PROFILE.name} <span aria-hidden="true" className="mx-1.5 text-slate-600">·</span> Gwalior, India
@@ -146,9 +140,7 @@ export function Preloader({ onFinish }: PreloaderProps) {
           </span>
         </div>
 
-        {/* Centerpiece: Harmonic Wave + Liquid-Filled Typography Wipe */}
         <div className="mx-auto flex w-full max-w-3xl flex-col items-center text-center">
-          {/* Interactive GPU Harmonic Signal Wave */}
           <button
             type="button"
             onClick={triggerWaveBoost}
@@ -167,7 +159,6 @@ export function Preloader({ onFinish }: PreloaderProps) {
             ))}
           </button>
 
-          {/* Outlined Stroke Text + Liquid Gradient Fill Wipe */}
           <div className="relative inline-flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1">
             <div className="relative inline-block">
               <span
@@ -190,7 +181,6 @@ export function Preloader({ onFinish }: PreloaderProps) {
             </span>
           </div>
 
-          {/* Hairline Horizon Progress Beam */}
           <div
             aria-hidden="true"
             className="mt-7 h-[2px] w-64 overflow-hidden rounded-full bg-white/10 sm:w-80"
@@ -201,16 +191,14 @@ export function Preloader({ onFinish }: PreloaderProps) {
             />
           </div>
 
-          {/* Clean Narrative Chapter Indicator */}
           <p className="mt-4 text-sm font-medium tracking-wide text-slate-300">
             {CHAPTERS[chapterIdx]}
           </p>
         </div>
 
-        {/* Bottom Bar: Minimal Hint & Skip Button */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <span className="text-xs text-slate-500">
-            Python Data Science <span aria-hidden="true" className="mx-1.5">·</span> Generative AI <span aria-hidden="true" className="mx-1.5">·</span> Full Stack MERN
+            Data Analytics <span aria-hidden="true" className="mx-1.5">·</span> SQL Data Warehousing <span aria-hidden="true" className="mx-1.5">·</span> Machine Learning
           </span>
           <button
             type="button"

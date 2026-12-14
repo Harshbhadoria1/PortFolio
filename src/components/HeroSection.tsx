@@ -9,7 +9,7 @@ import {
   MapPin,
   Palette,
   RefreshCw,
-  Sparkles,
+  Terminal,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
@@ -26,23 +26,23 @@ interface HeroSectionProps {
 }
 
 const VIBE_OPTIONS: { id: BioVibe; label: string }[] = [
-  { id: 'serious', label: 'Engineer' },
-  { id: 'honest', label: 'Honest Dev' },
-  { id: 'gwalior', label: 'Gwalior Mode' },
+  { id: 'serious', label: 'Profile Summary' },
+  { id: 'honest', label: 'Daily Workflow' },
+  { id: 'gwalior', label: 'Background' },
 ];
 
 const THEME_OPTIONS: { id: AuroraTheme; label: string; swatch: string }[] = [
-  { id: 'aurora', label: 'Aurora Velvet', swatch: 'bg-indigo-400' },
-  { id: 'emerald', label: 'Cyber Mint', swatch: 'bg-emerald-400' },
-  { id: 'violet', label: 'Neon Prism', swatch: 'bg-violet-400' },
-  { id: 'solar', label: 'Solar Dusk', swatch: 'bg-amber-400' },
+  { id: 'aurora', label: 'Indigo', swatch: 'bg-indigo-400' },
+  { id: 'emerald', label: 'Emerald', swatch: 'bg-emerald-400' },
+  { id: 'violet', label: 'Violet', swatch: 'bg-violet-400' },
+  { id: 'solar', label: 'Amber', swatch: 'bg-amber-400' },
 ];
 
 const CYCLING_ROLES = [
-  'Python Data Scientist',
-  'GenAI & ML Engineer',
-  'Full Stack MERN Builder',
-  'Gwalior Problem Solver',
+  'Data Analyst',
+  'ETL & SQL Engineer',
+  'Machine Learning Builder',
+  'Full Stack Developer',
 ];
 
 export function HeroSection({ onOpenResume, auroraTheme, onChangeTheme }: HeroSectionProps) {
@@ -73,7 +73,6 @@ export function HeroSection({ onOpenResume, auroraTheme, onChangeTheme }: HeroSe
     <section id="about" className="relative pt-28 pb-10 sm:pt-28 sm:pb-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 2xl:max-w-[1440px]">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
-          {/* Left Column: Mixed Expressive Typography, Animated Role & Bio Switcher */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -85,10 +84,9 @@ export function HeroSection({ onOpenResume, auroraTheme, onChangeTheme }: HeroSe
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-emerald-300/95">
                   <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                     <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    Gwalior, India
+                    Gwalior, M.P., India
                   </span>
                   <span aria-hidden="true" className="text-slate-500">·</span>
-                  {/* Animated Morphing Role Line */}
                   <div className="relative flex h-6 min-w-[185px] items-center overflow-hidden">
                     <AnimatePresence mode="wait">
                       <motion.span
@@ -105,10 +103,9 @@ export function HeroSection({ onOpenResume, auroraTheme, onChangeTheme }: HeroSe
                   </div>
                 </div>
 
-                {/* Live Aurora Atmosphere Switcher */}
                 <div
                   role="group"
-                  aria-label="Switch background aurora palette"
+                  aria-label="Switch background palette"
                   className="inline-flex items-center gap-1 rounded-xl border border-white/10 bg-slate-950/70 p-1"
                 >
                   <Palette className="ml-1.5 mr-0.5 h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
@@ -134,24 +131,22 @@ export function HeroSection({ onOpenResume, auroraTheme, onChangeTheme }: HeroSe
                 </div>
               </div>
 
-              {/* Balanced Typographic Contrast: Syne Bold + Instrument Serif Italic */}
               <h1 className="font-hero mt-5 text-[1.8rem] font-extrabold leading-[1.15] tracking-tight text-white text-balance sm:text-4xl lg:text-[2.55rem] lg:leading-[1.12]">
-                Training{' '}
+                Turning raw{' '}
                 <span className="font-editorial shimmer-text text-[2.15rem] font-normal italic sm:text-[2.75rem] lg:text-[3rem]">
-                  ML models
-                </span>
-                , shipping MERN{' '}
-                <span className="font-editorial bg-gradient-to-r from-amber-200 via-rose-200 to-violet-300 bg-clip-text text-[2.15rem] font-normal italic text-transparent sm:text-[2.75rem] lg:text-[3rem]">
-                  craft
+                  datasets
                 </span>{' '}
-                &amp; trusting chai over sleep.
+                into reliable{' '}
+                <span className="font-editorial bg-gradient-to-r from-amber-200 via-rose-200 to-violet-300 bg-clip-text text-[2.15rem] font-normal italic text-transparent sm:text-[2.75rem] lg:text-[3rem]">
+                  insights
+                </span>{' '}
+                &amp; ML systems.
               </h1>
 
-              {/* Bio Tone Switcher */}
               <div className="mt-5">
                 <div
                   role="tablist"
-                  aria-label="Choose Harsh's Bio Tone"
+                  aria-label="Choose Harsh's Bio View"
                   className="inline-flex w-full items-center justify-between gap-1 rounded-xl border border-white/10 bg-slate-950/65 p-1 sm:w-auto sm:justify-start"
                 >
                   {VIBE_OPTIONS.map((option) => {
@@ -189,10 +184,10 @@ export function HeroSection({ onOpenResume, auroraTheme, onChangeTheme }: HeroSe
 
             <div className="mt-6 space-y-4">
               <p className="font-mono text-xs text-slate-400">
-                Python <span aria-hidden="true" className="text-emerald-400">·</span> Pandas &amp; NumPy{' '}
-                <span aria-hidden="true" className="text-sky-400">·</span> GenAI &amp; ML{' '}
-                <span aria-hidden="true" className="text-violet-400">·</span> React &amp; Node.js{' '}
-                <span aria-hidden="true" className="text-amber-400">·</span> Docker &amp; SQL
+                Python <span aria-hidden="true" className="text-emerald-400">·</span> SQL &amp; Star Schema{' '}
+                <span aria-hidden="true" className="text-sky-400">·</span> Excel &amp; Power BI{' '}
+                <span aria-hidden="true" className="text-violet-400">·</span> Machine Learning &amp; MLflow{' '}
+                <span aria-hidden="true" className="text-amber-400">·</span> C++ &amp; MERN
               </p>
 
               <div className="flex flex-wrap items-center gap-3">
@@ -221,10 +216,10 @@ export function HeroSection({ onOpenResume, auroraTheme, onChangeTheme }: HeroSe
                   href="#playground"
                   whileHover={{ scale: 1.04, y: -2 }}
                   whileTap={{ scale: 0.96 }}
-                  className="inline-flex items-center gap-2 rounded-xl border border-violet-400/30 bg-violet-500/15 px-4 py-3 text-sm font-semibold text-violet-200 transition-colors hover:bg-violet-500/25 whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 rounded-xl border border-sky-400/30 bg-sky-500/15 px-4 py-3 text-sm font-semibold text-sky-200 transition-colors hover:bg-sky-500/25 whitespace-nowrap shrink-0"
                 >
-                  <Sparkles className="h-4 w-4 text-amber-300" aria-hidden="true" />
-                  AI Playground
+                  <Terminal className="h-4 w-4 text-sky-300" aria-hidden="true" />
+                  Interactive Labs
                 </motion.a>
               </div>
 
@@ -251,16 +246,13 @@ export function HeroSection({ onOpenResume, auroraTheme, onChangeTheme }: HeroSe
             </div>
           </motion.div>
 
-          {/* Right Column: Compact Orbital Profile Card + Animated Quote Generator */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col justify-between gap-6 lg:col-span-5"
           >
-            {/* Compact Orbital Profile Card (Photo Kept Clean & Proportional) */}
             <div className="glass-surface glass-surface-hover sheen-card relative flex flex-col items-center overflow-hidden rounded-3xl p-6 text-center sm:p-7">
-              {/* Floating Animated Micro-Icons around Avatar */}
               <div
                 aria-hidden="true"
                 className="animate-float-gentle absolute top-6 left-7 hidden h-9 w-9 items-center justify-center rounded-xl border border-emerald-400/25 bg-emerald-500/10 text-emerald-300 sm:flex"
@@ -274,7 +266,6 @@ export function HeroSection({ onOpenResume, auroraTheme, onChangeTheme }: HeroSe
                 <Database className="h-4 w-4" />
               </div>
 
-              {/* Floating Animated Tech Orbits */}
               <div className="relative mt-2 flex h-48 w-48 items-center justify-center">
                 <div
                   aria-hidden="true"
@@ -284,10 +275,10 @@ export function HeroSection({ onOpenResume, auroraTheme, onChangeTheme }: HeroSe
                     Python
                   </span>
                   <span className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 rounded-md border border-amber-400/45 bg-slate-950/90 px-2 py-0.5 font-mono text-[10px] text-amber-300">
-                    GenAI
+                    Power BI
                   </span>
-                  <span className="absolute top-1/2 -right-5 -translate-y-1/2 rounded-md border border-violet-400/45 bg-slate-950/90 px-2 py-0.5 font-mono text-[10px] text-violet-300">
-                    ML
+                  <span className="absolute top-1/2 -right-5 -translate-y-1/2 rounded-md border border-sky-400/45 bg-slate-950/90 px-2 py-0.5 font-mono text-[10px] text-sky-300">
+                    SQL
                   </span>
                 </div>
 
@@ -296,15 +287,14 @@ export function HeroSection({ onOpenResume, auroraTheme, onChangeTheme }: HeroSe
                   className="animate-orbit-reverse absolute inset-3 rounded-full border border-sky-400/30"
                 />
 
-                {/* Clean Compact Avatar with Prismatic Rim */}
-                <div className="relative h-32 w-32 overflow-hidden rounded-full border-2 border-emerald-400/75 bg-slate-900 shadow-2xl shadow-emerald-500/15 transition-transform duration-200 hover:scale-105 hover:rotate-2">
+                <div className="relative h-32 w-32 overflow-hidden rounded-full border-2 border-emerald-400/75 bg-slate-900 shadow-2xl shadow-emerald-500/15 transition-transform duration-200 hover:scale-105">
                   <img
                     src={HARSH_PROFILE.photoUrl}
-                    alt="Harsh Bhadoria profile portrait"
+                    alt="Harsh Bhadoria portrait"
                     referrerPolicy="no-referrer"
                     decoding="async"
                     fetchPriority="high"
-                    className="h-full w-full scale-110 object-cover object-[50%_22%]"
+                    className="h-full w-full scale-[2.3] object-cover object-[49%_47%]"
                   />
                 </div>
               </div>
@@ -318,14 +308,13 @@ export function HeroSection({ onOpenResume, auroraTheme, onChangeTheme }: HeroSe
                   {HARSH_PROFILE.name}
                 </h2>
                 <p className="mt-1 text-xs font-medium text-emerald-300">
-                  B.Tech CSE · ITM University, Gwalior
+                  B.Tech CSE · ITM University, Gwalior (CGPA 7.10)
                 </p>
                 <p className="mt-1.5 font-mono text-xs text-slate-400">
-                  Data Science · GenAI · Full Stack MERN
+                  Data Analyst · ETL &amp; Star Schema · MLflow
                 </p>
               </div>
 
-              {/* Fun Chai Micro-Interaction with Fuel Meter + Floating Burst */}
               <div className="relative mt-4 flex w-full max-w-[230px] flex-col items-center gap-2.5">
                 <AnimatePresence>
                   {chaiBurstKey > 0 && (
@@ -354,13 +343,12 @@ export function HeroSection({ onOpenResume, auroraTheme, onChangeTheme }: HeroSe
                   Send Chai ({chaiCheers})
                 </motion.button>
 
-                {/* Live Chai Fuel Gauge */}
                 <div className="w-full">
                   <div className="flex items-center justify-between font-mono text-[10px] text-slate-400">
-                    <span>Chai Fuel</span>
+                    <span>Focus Meter</span>
                     <span className="text-amber-300">
                       {Math.min(100, Math.round((chaiCheers / 20) * 100))}%
-                      {chaiCheers >= 20 ? ' · Overdrive' : ''}
+                      {chaiCheers >= 20 ? ' · Peak' : ''}
                     </span>
                   </div>
                   <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
@@ -374,23 +362,22 @@ export function HeroSection({ onOpenResume, auroraTheme, onChangeTheme }: HeroSe
               </div>
             </div>
 
-            {/* Interactive Funny Dev Excuse Generator */}
             <div className="glass-surface sheen-card flex flex-1 flex-col justify-between gap-4 rounded-3xl p-6">
               <div className="flex items-center justify-between gap-3">
-                <p className="font-mono text-xs text-amber-300">Certified Developer Truths</p>
+                <p className="font-mono text-xs text-amber-300">Engineering Notes</p>
                 <motion.button
                   type="button"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.94 }}
                   onClick={handleNextExcuse}
-                  aria-label="Generate another funny developer truth"
+                  aria-label="Show next engineering note"
                   className="group inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:border-emerald-400/45 hover:text-white cursor-pointer"
                 >
                   <RefreshCw
                     className="h-3.5 w-3.5 text-emerald-300 transition-transform duration-300 group-hover:rotate-90"
                     aria-hidden="true"
                   />
-                  Spin Quote
+                  Next Note
                 </motion.button>
               </div>
 
@@ -407,7 +394,6 @@ export function HeroSection({ onOpenResume, auroraTheme, onChangeTheme }: HeroSe
           </motion.div>
         </div>
 
-        {/* Full-Width 4-Column Summary Strip */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -415,20 +401,20 @@ export function HeroSection({ onOpenResume, auroraTheme, onChangeTheme }: HeroSe
           className="glass-surface mt-6 grid grid-cols-1 gap-4 rounded-2xl p-6 sm:grid-cols-2 lg:grid-cols-4"
         >
           <div>
-            <p className="font-display text-lg font-bold text-white">Python &amp; Data Science</p>
-            <p className="mt-1 text-xs text-slate-400">Pandas, NumPy, Matplotlib, Seaborn, SciPy</p>
+            <p className="font-display text-lg font-bold text-white">Data Analytics &amp; BI</p>
+            <p className="mt-1 text-xs text-slate-400">Python, Pandas, NumPy, Excel, Power BI</p>
           </div>
           <div>
-            <p className="font-display text-lg font-bold text-emerald-300">GenAI &amp; Machine Learning</p>
-            <p className="mt-1 text-xs text-slate-400">Scikit-learn, LLM Workflows, FastAPI &amp; Streamlit</p>
+            <p className="font-display text-lg font-bold text-emerald-300">SQL Data Warehousing</p>
+            <p className="mt-1 text-xs text-slate-400">Medallion ETL, Star Schema, SCD 1 &amp; 2, DQ Rules</p>
           </div>
           <div>
-            <p className="font-display text-lg font-bold text-sky-300">MERN + SQL / NoSQL</p>
-            <p className="mt-1 text-xs text-slate-400">React, Node, Express, MySQL, PostgreSQL, MongoDB</p>
+            <p className="font-display text-lg font-bold text-sky-300">Machine Learning &amp; NLP</p>
+            <p className="mt-1 text-xs text-slate-400">Scikit-learn, XGBoost, Random Forest, MLflow</p>
           </div>
           <div>
-            <p className="font-display text-lg font-bold text-amber-300">DSA &amp; Containers</p>
-            <p className="mt-1 text-xs text-slate-400">C++ Algorithms, Docker, Git &amp; GitHub</p>
+            <p className="font-display text-lg font-bold text-amber-300">Cloud, Dev &amp; DSA</p>
+            <p className="mt-1 text-xs text-slate-400">ServiceNow CSA, OCI, C++, React &amp; Docker</p>
           </div>
         </motion.div>
       </div>

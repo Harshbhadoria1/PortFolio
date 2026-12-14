@@ -111,7 +111,6 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
     <section id="contact" className="section-cv relative py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 2xl:max-w-[1440px]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
-          {/* Left: Direct Contact Form -> Sends to Harsh's Gmail */}
           <div className="glass-surface sheen-card flex flex-col justify-between rounded-3xl p-7 sm:p-10 lg:col-span-7">
             <div>
               <p className="font-mono text-xs text-emerald-300">Direct Message to Gmail</p>
@@ -123,7 +122,7 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
                 with Harsh.
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-                Hiring for Python Data Science, GenAI, or Full Stack MERN roles — or pitching a build? Write below and hit send.
+                Hiring for Data Analyst, Data Engineering, Machine Learning, or Full Stack roles? Write below and hit send.
               </p>
 
               {sentResult ? (
@@ -161,7 +160,6 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
                 </div>
               ) : (
               <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
-                {/* Invisible anti-bot honeypot field */}
                 <input
                   type="text"
                   name="companyWebsite"
@@ -172,7 +170,6 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
                   aria-hidden="true"
                   className="hidden"
                 />
-                {/* 1. User Email Input */}
                 <div>
                   <label
                     htmlFor="contact-email"
@@ -204,7 +201,6 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
                   )}
                 </div>
 
-                {/* 2. Message Textarea Below */}
                 <div>
                   <label
                     htmlFor="contact-message"
@@ -216,7 +212,7 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
                     id="contact-message"
                     name="message"
                     rows={4}
-                    placeholder="Hey Harsh, loved AgriNext and Weather-fm! Let's talk about..."
+                    placeholder="Hi Harsh, I checked out NetShield AI and your SQL Data Warehouse! Let's connect..."
                     value={message}
                     onChange={(e) => {
                       setMessage(e.target.value);
@@ -240,7 +236,6 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
                   </p>
                 )}
 
-                {/* 3. Send Button Below */}
                 <button
                   type="submit"
                   disabled={isSending}
@@ -254,11 +249,10 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
             </div>
 
             <p className="mt-6 border-t border-white/10 pt-4 text-xs text-slate-400">
-              Recipient: <span className="font-mono text-slate-200">{HARSH_PROFILE.email}</span> · Based in Aditya Puram, Gwalior
+              Recipient: <span className="font-mono text-slate-200">{HARSH_PROFILE.email}</span> · Based in Gwalior, M.P.
             </p>
           </div>
 
-          {/* Right: Direct Contact Cards & Live Gwalior Station */}
           <div className="glass-surface flex flex-col justify-between rounded-3xl p-7 sm:p-8 lg:col-span-5">
             <div>
               <p className="font-mono text-xs text-amber-300">Direct Channels</p>
@@ -267,7 +261,6 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
               </h3>
 
               <div className="mt-6 space-y-3">
-                {/* Copyable Gmail */}
                 <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-slate-950/60 p-4">
                   <div className="min-w-0">
                     <p className="text-xs text-slate-400">Gmail</p>
@@ -298,7 +291,6 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
                   </button>
                 </div>
 
-                {/* Phone */}
                 <a
                   href={HARSH_PROFILE.phoneHref}
                   className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-slate-950/60 p-3.5 transition-colors hover:border-sky-400/40"
@@ -312,7 +304,6 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
                   <Phone className="h-4 w-4 text-sky-300 shrink-0" aria-hidden="true" />
                 </a>
 
-                {/* WhatsApp Chat Direct Link */}
                 <a
                   href={HARSH_PROFILE.whatsappUrl}
                   target="_blank"
@@ -337,7 +328,6 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
                   </span>
                 </a>
 
-                {/* LinkedIn */}
                 <a
                   href={HARSH_PROFILE.linkedinUrl}
                   target="_blank"
@@ -353,7 +343,6 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
                   <Linkedin className="h-4 w-4 text-sky-300 shrink-0" aria-hidden="true" />
                 </a>
 
-                {/* GitHub */}
                 <a
                   href={HARSH_PROFILE.githubUrl}
                   target="_blank"

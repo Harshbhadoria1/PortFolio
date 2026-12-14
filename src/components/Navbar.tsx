@@ -12,7 +12,8 @@ const NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Playground', href: '#playground' },
+  { label: 'Certificates', href: '#certificates' },
+  { label: 'Journey', href: '#journey' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -25,14 +26,12 @@ export function Navbar({ onHireClick }: NavbarProps) {
     <header className="fixed inset-x-0 top-0 z-40 px-4 pt-3 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl 2xl:max-w-[1440px]">
         <div className="glass-nav relative flex items-center justify-between gap-8 rounded-2xl px-4 py-2.5 sm:px-5">
-          {/* Top Scroll Progress Bar */}
           <motion.div
             aria-hidden="true"
             style={{ scaleX }}
             className="pointer-events-none absolute inset-x-4 bottom-0 h-[2px] origin-left rounded-full bg-gradient-to-r from-emerald-400 via-sky-400 via-violet-400 to-amber-300"
           />
 
-          {/* Zone 1: Animated Brand Logo + Wordmark */}
           <a
             href="#top"
             className="inline-flex items-center gap-3 font-hero text-lg font-extrabold tracking-tight text-white transition-colors hover:text-emerald-300 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 rounded-md"
@@ -41,8 +40,7 @@ export function Navbar({ onHireClick }: NavbarProps) {
             <span>{HARSH_PROFILE.name}</span>
           </a>
 
-          {/* Zone 2: Desktop Nav Links */}
-          <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-7">
+          <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-6">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -58,7 +56,6 @@ export function Navbar({ onHireClick }: NavbarProps) {
             ))}
           </nav>
 
-          {/* Zone 3: Single Primary Action + Mobile Menu Trigger */}
           <div className="flex items-center gap-3 shrink-0">
             <motion.button
               type="button"
@@ -82,7 +79,6 @@ export function Navbar({ onHireClick }: NavbarProps) {
           </div>
         </div>
 
-        {/* Mobile Drawer */}
         {mobileOpen && (
           <nav
             aria-label="Mobile Navigation"

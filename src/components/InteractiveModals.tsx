@@ -108,7 +108,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectModalProps) {
                   className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
                 >
                   <Github className="h-4 w-4" aria-hidden="true" />
-                  GitHub Profile
+                  View Repository
                 </a>
               )}
             </div>
@@ -156,14 +156,13 @@ export function ResumePreviewModal({ open, onClose }: ResumeModalProps) {
             onClick={(e) => e.stopPropagation()}
             className="flex max-h-[94vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#0A0F1E] p-4 shadow-2xl sm:p-6"
           >
-            {/* Modal Action Bar: View / Open in New Tab / Download PDF */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
               <div>
                 <h3 id="resume-modal-title" className="font-hero text-xl font-bold text-white">
                   {HARSH_PROFILE.name} — Resume
                 </h3>
                 <p className="text-xs text-slate-400">
-                  LaTeX-Format Clean Edition · Python Data Science, GenAI &amp; Full Stack MERN
+                  Data Analyst · ETL Pipelines, Star Schema &amp; Machine Learning
                 </p>
               </div>
 
@@ -175,7 +174,7 @@ export function ResumePreviewModal({ open, onClose }: ResumeModalProps) {
                   className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-emerald-300/45 hover:bg-white/10 whitespace-nowrap"
                 >
                   <ExternalLink className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
-                  Open in New Tab
+                  Open PDF in New Tab
                 </a>
 
                 <a
@@ -198,21 +197,18 @@ export function ResumePreviewModal({ open, onClose }: ResumeModalProps) {
               </div>
             </div>
 
-            {/* Clean Printable LaTeX-Style Document Preview */}
             <div className="mt-4 overflow-y-auto rounded-2xl bg-white p-6 text-slate-900 shadow-inner sm:p-9 font-serif text-[13px] leading-relaxed">
               <div className="text-center">
                 <h4 className="text-3xl font-bold tracking-tight text-black">
                   {HARSH_PROFILE.name}
                 </h4>
-                <p className="mt-0.5 text-sm text-neutral-800">
-                  Python Data Science, GenAI &amp; Full Stack Developer
-                </p>
+                <p className="mt-0.5 text-sm font-bold text-neutral-900">Data Analyst</p>
                 <p className="mt-1.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-neutral-800">
                   <span>Gwalior, M.P.</span>
                   <span>|</span>
                   <span>{HARSH_PROFILE.phone}</span>
                   <span>|</span>
-                  <a href={`mailto:${HARSH_PROFILE.email}`} className="underline">
+                  <a href={`mailto:${HARSH_PROFILE.email}`} className="text-blue-700 underline">
                     {HARSH_PROFILE.email}
                   </a>
                   <span>|</span>
@@ -220,7 +216,7 @@ export function ResumePreviewModal({ open, onClose }: ResumeModalProps) {
                     href={HARSH_PROFILE.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline"
+                    className="text-blue-700 underline"
                   >
                     LinkedIn
                   </a>
@@ -229,26 +225,26 @@ export function ResumePreviewModal({ open, onClose }: ResumeModalProps) {
                     href={HARSH_PROFILE.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline"
+                    className="text-blue-700 underline"
                   >
                     GitHub
                   </a>
                 </p>
               </div>
 
-              {/* Summary */}
               <div className="mt-4">
                 <h5 className="border-b border-black pb-0.5 text-sm font-bold text-black">
                   Professional Summary
                 </h5>
                 <p className="mt-1.5 text-justify text-neutral-900">
-                  {HARSH_PROFILE.heroBios.serious} Proficient in Python (Pandas, NumPy, Scikit-learn,
-                  Matplotlib, Seaborn, FastAPI, Streamlit), Generative AI workflows, C++ DSA, React.js,
-                  Node.js, PostgreSQL, MySQL, MongoDB, and Docker.
+                  Results-driven Computer Science undergraduate specializing in Data Analytics and Machine Learning, with
+                  hands-on experience designing ETL pipelines, Star Schema architectures, and predictive models.
+                  Proficient in Python, SQL, Excel, and Power BI for data cleaning, data quality validation, and
+                  analytical reporting. Proven ability to transform large, complex datasets into accurate, actionable
+                  business insights that support data-informed decision-making.
                 </p>
               </div>
 
-              {/* Education */}
               <div className="mt-4">
                 <h5 className="border-b border-black pb-0.5 text-sm font-bold text-black">
                   Education
@@ -261,144 +257,136 @@ export function ResumePreviewModal({ open, onClose }: ResumeModalProps) {
                         <span>{edu.period}</span>
                       </div>
                       <div className="flex flex-wrap items-baseline justify-between gap-2 italic text-neutral-800">
-                        <span>{edu.degree}</span>
-                        <span>{edu.location}</span>
+                        <span>{edu.degree.split(' · ')[0]}</span>
+                        <span>{edu.degree.split(' · ')[1] ?? edu.location}</span>
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Technical Skills */}
               <div className="mt-4">
                 <h5 className="border-b border-black pb-0.5 text-sm font-bold text-black">
-                  Technical Skills
+                  Skills
                 </h5>
                 <ul className="mt-1.5 space-y-1 text-neutral-900">
                   <li>
-                    <strong className="text-black">Programming &amp; DSA:</strong> Python, C++,
-                    JavaScript (ES2024), SQL, HTML5, CSS3, Data Structures &amp; Algorithms.
+                    <strong className="text-black">Technical Skills:</strong> C++, C, Python, SQL, Excel, PowerBI,
+                    Machine Learning, NLP, Deep Learning
                   </li>
                   <li>
-                    <strong className="text-black">Data Science, ML &amp; GenAI:</strong> Generative AI
-                    (LLM Workflows, RAG), Machine Learning, Scikit-learn, Deep Learning Basics, Pandas,
-                    NumPy, Matplotlib, Seaborn, SciPy, Plotly.
-                  </li>
-                  <li>
-                    <strong className="text-black">Frameworks &amp; Web Stack:</strong> React.js, Node.js,
-                    Express.js, FastAPI, Flask, Streamlit, Tailwind CSS, RESTful APIs.
-                  </li>
-                  <li>
-                    <strong className="text-black">Databases &amp; DevOps:</strong> MySQL, PostgreSQL,
-                    MongoDB, Docker, Git, GitHub, Vercel.
+                    <strong className="text-black">Core Competencies:</strong> Leadership, Communication, Teamwork,
+                    Critical Thinking, Problem Solving
                   </li>
                 </ul>
               </div>
 
-              {/* Projects */}
               <div className="mt-4">
                 <h5 className="border-b border-black pb-0.5 text-sm font-bold text-black">
                   Projects
                 </h5>
-                <div className="mt-1.5 space-y-2.5">
+                <div className="mt-1.5 space-y-3">
                   <div>
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span>
-                        <strong className="text-black">AgriNext</strong> |{' '}
-                        <em className="text-neutral-800">Multilingual Agriculture E-Commerce Platform</em>
-                      </span>
-                      <span className="text-xs">
+                        <strong className="text-black">NetShield AI – AI Phishing Detection</strong> |{' '}
                         <a
-                          href="https://agrinext-frontend.vercel.app"
+                          href="https://github.com/Harshbhadoria1/Network_Security"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="underline"
-                        >
-                          Live Demo
-                        </a>{' '}
-                        |{' '}
-                        <a
-                          href={HARSH_PROFILE.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline"
+                          className="text-xs text-blue-700 underline"
                         >
                           GitHub
                         </a>
                       </span>
+                      <span className="text-xs font-bold text-black">Oct 2026 – Dec 2026</span>
                     </div>
-                    <div className="flex flex-wrap items-baseline justify-between text-xs italic text-neutral-700">
-                      <span>React.js, Node.js, Express.js, MongoDB, Multilingual UI</span>
-                      <span>10 Mar 2025 – 16 Mar 2025 · Team of 4</span>
+                    <div className="text-xs italic text-neutral-700">
+                      MLflow, Pandas, Random Forest, XGBoost
                     </div>
                     <ul className="mt-1 list-disc space-y-0.5 pl-5 text-neutral-900">
-                      <li>Architected an end-to-end MERN agriculture commerce platform with seller and admin management console.</li>
-                      <li>Implemented multilingual UI accessibility and real-time product &amp; stock inventory tracking.</li>
+                      <li>
+                        Architected a <strong>4-stage production ML pipeline</strong> (ingestion, validation,
+                        transformation, training) with a custom <strong>exception-handling framework</strong> and{' '}
+                        <strong>structured logging</strong>, reducing debugging time by <strong>40%</strong> over ad-hoc
+                        scripts.
+                      </li>
+                      <li>
+                        Engineered a MongoDB Atlas data layer to ingest and store <strong>10,000+</strong> phishing and
+                        network records as <strong>JSON documents</strong>, enabling <strong>schema-validated</strong>,
+                        reproducible training runs across environments.
+                      </li>
+                      <li>
+                        Tracked <strong>15+</strong> experiments with <strong>MLflow</strong>, achieving a best-run{' '}
+                        <strong>accuracy of 95.8%</strong>, <strong>F1 score of 93.1%</strong>, and{' '}
+                        <strong>AUC of 92.6%</strong> on held-out data—a <strong>12% improvement</strong> over the
+                        untuned baseline via systematic <strong>feature engineering</strong>.
+                      </li>
                     </ul>
                   </div>
 
                   <div>
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span>
-                        <strong className="text-black">JeevanMarg</strong> |{' '}
-                        <em className="text-neutral-800">Real-Time Emergency Shelter Locator &amp; Bed Manager</em>
-                      </span>
-                      <span className="text-xs">
+                        <strong className="text-black">E-Commerce Data Warehouse</strong> |{' '}
                         <a
-                          href={HARSH_PROFILE.githubUrl}
+                          href="https://github.com/Harshbhadoria1/Olist_datawarehouse"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="underline"
+                          className="text-xs text-blue-700 underline"
                         >
                           GitHub
                         </a>
                       </span>
+                      <span className="text-xs font-bold text-black">Aug 2026 – Nov 2026</span>
                     </div>
-                    <div className="flex flex-wrap items-baseline justify-between text-xs italic text-neutral-700">
-                      <span>React.js, Node.js, Express.js, MongoDB, Admin Console</span>
-                      <span>17 Apr 2025 – 21 Apr 2025 · Solo Build</span>
-                    </div>
-                    <ul className="mt-1 list-disc space-y-0.5 pl-5 text-neutral-900">
-                      <li>Built nearest emergency shelter routing with live bed availability tracking and operational admin console.</li>
-                      <li>Added multilingual UI support so critical shelter guidance stays accessible under crisis load.</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <span>
-                        <strong className="text-black">Weather-fm</strong> |{' '}
-                        <em className="text-neutral-800">Weather-Reactive Music Discovery Engine</em>
-                      </span>
-                      <span className="text-xs">
-                        <a
-                          href="https://wheather-fm.vercel.app"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline"
-                        >
-                          Live Demo
-                        </a>{' '}
-                        |{' '}
-                        <a
-                          href={HARSH_PROFILE.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline"
-                        >
-                          GitHub
-                        </a>
-                      </span>
-                    </div>
-                    <div className="flex flex-wrap items-baseline justify-between text-xs italic text-neutral-700">
-                      <span>React.js, Weather API, Spotify Links, JavaScript, Responsive CSS</span>
-                      <span>24 Oct 2024 – 28 Oct 2024 · Solo Build</span>
+                    <div className="text-xs italic text-neutral-700">
+                      SQL, Medallion Architecture, Star Schema, ETL Pipeline
                     </div>
                     <ul className="mt-1 list-disc space-y-0.5 pl-5 text-neutral-900">
-                      <li>Mapped real-time city weather conditions to curated music recommendations with direct Spotify deep links.</li>
+                      <li>
+                        Built an end-to-end <strong>Medallion Data Warehouse</strong> in MySQL to process{' '}
+                        <strong>100,000+</strong> e-commerce transactions, utilizing <strong>LOAD DATA INFILE</strong>{' '}
+                        and hash-based <strong>INSERT ... ON DUPLICATE KEY UPDATE</strong> statements to guarantee{' '}
+                        <strong>100% pipeline idempotency</strong> and eliminate duplicate records during daily
+                        incremental loads.
+                      </li>
+                      <li>
+                        Engineered a metadata-driven <strong>Data Quality (DQ)</strong> framework enforcing{' '}
+                        <strong>40+</strong> automated validation rules (e.g., IQR outlier detection, referential
+                        integrity), isolating anomalous data into <strong>7 dedicated reject tables</strong> and
+                        maintaining a strict <strong>95% data accuracy</strong> threshold.
+                      </li>
+                      <li>
+                        Designed a performance-optimized <strong>Star Schema</strong> utilizing{' '}
+                        <strong>Slowly Changing Dimensions (SCD Types 1 and 2)</strong> and{' '}
+                        <strong>surrogate keys</strong>, enabling sub-second execution times for <strong>13</strong>{' '}
+                        complex analytical views, including <strong>RFM segmentation</strong> and{' '}
+                        <strong>cohort retention models</strong>.
+                      </li>
                     </ul>
                   </div>
                 </div>
+              </div>
+
+              <div className="mt-4">
+                <h5 className="border-b border-black pb-0.5 text-sm font-bold text-black">
+                  Certifications
+                </h5>
+                <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-neutral-900">
+                  <li>
+                    <strong>ServiceNow Certified System Administrator (CSA)</strong> – ServiceNow
+                  </li>
+                  <li>
+                    <strong>Oracle Cloud Infrastructure 2025 Certified Data Science</strong> – Oracle
+                  </li>
+                  <li>
+                    <strong>MySQL HeatWave</strong> – Oracle
+                  </li>
+                  <li>
+                    <strong>Machine Learning</strong> – NPTEL
+                  </li>
+                </ul>
               </div>
             </div>
           </motion.div>

@@ -2,6 +2,7 @@ import { ArrowUp } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { AuroraCanvasBackground, type AuroraTheme } from './components/AuroraCanvasBackground';
+import { CertificatesSection } from './components/CertificatesSection';
 import { ContactSection } from './components/ContactSection';
 import { FeaturedProjects } from './components/FeaturedProjects';
 import { HeroSection } from './components/HeroSection';
@@ -83,10 +84,8 @@ export default function App() {
         {!preloaderDone && <Preloader onFinish={() => setPreloaderDone(true)} />}
       </AnimatePresence>
 
-      {/* Interactive Silk Aurora Canvas Background */}
       <AuroraCanvasBackground theme={auroraTheme} />
 
-      {/* Zero-Blur Radial Atmospheric Orbs & Floating Geometry */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div
           style={{ background: activeOrbColors.top }}
@@ -110,18 +109,18 @@ export default function App() {
         />
         <SkillsMarqueeAndGrid />
         <FeaturedProjects onSelectProject={(proj) => setSelectedProject(proj)} />
+        <CertificatesSection />
         <JourneyAndResume onOpenResume={() => setResumeOpen(true)} />
         <PySnakeArcade />
         <ContactSection emailInputRef={emailInputRef} />
       </main>
 
-      {/* Clean Minimal Footer (Zero Terminal) */}
       <footer className="relative z-10 border-t border-white/10 bg-slate-950/85 py-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8 2xl:max-w-[1440px]">
           <p className="text-center text-xs text-slate-400 sm:text-left">
-            © {new Date().getFullYear()} {HARSH_PROFILE.name}. Built in Gwalior with Python Data Science curiosity, React &amp; Liquid Glassmorphism.{' '}
+            © {new Date().getFullYear()} {HARSH_PROFILE.name} · Data Analyst &amp; Software Engineer · Gwalior, India.{' '}
             <span className="hidden font-mono text-[11px] text-slate-500 md:inline">
-              · Shortcuts: [T] Aurora Theme · [R] Resume
+              Shortcuts: [T] Theme · [R] Resume
             </span>
           </p>
           <a
