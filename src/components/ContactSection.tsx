@@ -1,4 +1,5 @@
 import { Check, Clock, Copy, Github, Linkedin, Mail, Phone, Send } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useEffect, useState, type FormEvent, type RefObject } from 'react';
 import { HARSH_PROFILE } from '../data/portfolioData';
 import { formatGwaliorTime, validateContactForm } from '../utils/portfolioLogic';
@@ -9,7 +10,7 @@ interface ContactSectionProps {
 
 interface SubmissionSuccess {
   senderEmail: string;
-  deliveryMode: 'smtp' | 'relay' | 'saved-with-mailto';
+  deliveryMode: 'smtp' | 'relay' | 'activation-required' | 'saved-with-mailto';
   mailtoUrl: string;
 }
 
@@ -72,6 +73,10 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
     setFieldErrors({});
     setIsSending(true);
 
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${validation.sanitizedEmail}`);
+    const body = encodeURIComponent(`From: ${validation.sanitizedEmail}\n\n${validation.sanitizedMessage}`);
+    const fallbackMailto = `mailto:${HARSH_PROFILE.email}?subject=${subject}&body=${body}`;
+
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -88,64 +93,106 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
         if (data.errors) {
           setFieldErrors(data.errors);
         } else {
-          setServerError('Could not deliver your message right now. Please try the direct email link.');
+          setServerError(
+            data.error || 'Could not deliver your message right now. Please try the direct email link.',
+          );
         }
         return;
       }
 
       setSentResult({
-        senderEmail: senderEmail.trim(),
+        senderEmail: validation.sanitizedEmail,
         deliveryMode: data.deliveryMode,
-        mailtoUrl: data.mailtoUrl,
+        mailtoUrl: data.mailtoUrl || fallbackMailto,
       });
       setSenderEmail('');
       setMessage('');
     } catch {
-      setServerError('Network issue while sending. You can also message harshbhadoria6@gmail.com directly.');
+      setSentResult({
+        senderEmail: validation.sanitizedEmail,
+        deliveryMode: 'saved-with-mailto',
+        mailtoUrl: fallbackMailto,
+      });
     } finally {
       setIsSending(false);
     }
   };
 
+  const deliveredDirectly =
+    sentResult?.deliveryMode === 'smtp' || sentResult?.deliveryMode === 'relay';
+
   return (
     <section id="contact" className="section-cv relative py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 2xl:max-w-[1440px]">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch"
+        >
           <div className="glass-surface sheen-card flex flex-col justify-between rounded-3xl p-7 sm:p-10 lg:col-span-7">
             <div>
-              <p className="font-mono text-xs text-emerald-300">Direct Message to Gmail</p>
-              <h2 className="font-hero mt-2 text-3xl font-extrabold tracking-tight text-white text-balance sm:text-4xl">
+              <p className="font-mono text-xs font-medium text-emerald-300">Direct Message to Gmail</p>
+              <h2 className="font-hero mt-2.5 text-[1.85rem] font-bold leading-[1.2] text-white text-balance sm:text-4xl lg:text-[2.65rem]">
                 Drop your email &amp; message — lands{' '}
-                <span className="font-editorial shimmer-text text-4xl font-normal italic sm:text-5xl">
+                <span className="font-editorial shimmer-text text-[2.15rem] font-normal italic sm:text-[2.85rem] lg:text-[3.15rem]">
                   straight
                 </span>{' '}
                 with Harsh.
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+              <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
                 Hiring for Data Analyst, Data Engineering, Machine Learning, or Full Stack roles? Write below and hit send.
               </p>
 
               {sentResult ? (
-                <div className="mt-7 rounded-2xl border border-emerald-400/50 bg-emerald-950/60 p-6 shadow-lg">
+                <div
+                  className={`mt-7 rounded-2xl border p-6 shadow-lg ${
+                    deliveredDirectly
+                      ? 'border-emerald-400/50 bg-emerald-950/60'
+                      : 'border-sky-400/45 bg-slate-900/80'
+                  }`}
+                >
                   <div className="flex items-start gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-400/25 text-emerald-300">
-                      <Check className="h-5 w-5" aria-hidden="true" />
+                    <div
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                        deliveredDirectly
+                          ? 'bg-emerald-400/25 text-emerald-300'
+                          : 'bg-sky-400/20 text-sky-300'
+                      }`}
+                    >
+                      {deliveredDirectly ? (
+                        <Check className="h-5 w-5" aria-hidden="true" />
+                      ) : (
+                        <Mail className="h-5 w-5" aria-hidden="true" />
+                      )}
                     </div>
                     <div className="min-w-0">
                       <h3 className="font-display text-lg font-bold text-white">
-                        Message Sent to Harsh!
+                        {deliveredDirectly
+                          ? 'Message Delivered to Harsh!'
+                          : 'Almost Ready — Finish in Your Mail App'}
                       </h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-slate-200">
-                        Thanks <span className="font-semibold text-white">{sentResult.senderEmail}</span> — your message has been dispatched toward{' '}
-                        <span className="font-mono text-sky-300">{HARSH_PROFILE.email}</span>.
+                        {deliveredDirectly ? (
+                          <>
+                            Thanks <span className="font-semibold text-white">{sentResult.senderEmail}</span> — your message was delivered straight to{' '}
+                            <span className="font-mono text-sky-300">{HARSH_PROFILE.email}</span>.
+                          </>
+                        ) : (
+                          <>
+                            Your message from <span className="font-semibold text-white">{sentResult.senderEmail}</span> is ready. Click below to send directly to{' '}
+                            <span className="font-mono text-sky-300">{HARSH_PROFILE.email}</span> via your mail client.
+                          </>
+                        )}
                       </p>
                       <div className="mt-5 flex flex-wrap items-center gap-3">
                         <a
                           href={sentResult.mailtoUrl}
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-sky-400 px-4 py-2.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-300 whitespace-nowrap shrink-0"
+                          className="cta-glow inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-sky-400 px-4 py-2.5 text-xs font-bold text-slate-950 whitespace-nowrap shrink-0"
                         >
                           <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                          Also Open in Your Mail App
+                          {deliveredDirectly ? 'Also Open in Mail App' : 'Send via Mail App'}
                         </a>
                         <button
                           type="button"
@@ -192,7 +239,7 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
                       }
                     }}
                     aria-invalid={Boolean(fieldErrors.email)}
-                    className="mt-2 w-full rounded-xl border border-white/15 bg-slate-950/70 px-4 py-3 text-sm text-white placeholder-slate-500 transition-colors focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/25"
+                    className="mt-2 w-full rounded-xl border border-white/15 bg-slate-950/75 px-4 py-3 text-sm text-white placeholder-slate-500 transition-all focus:border-sky-400 focus:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-sky-400/25"
                   />
                   {fieldErrors.email && (
                     <p role="alert" className="mt-1.5 text-xs font-medium text-amber-300">
@@ -221,7 +268,7 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
                       }
                     }}
                     aria-invalid={Boolean(fieldErrors.message)}
-                    className="mt-2 w-full resize-y rounded-xl border border-white/15 bg-slate-950/70 px-4 py-3 text-sm text-white placeholder-slate-500 transition-colors focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/25"
+                    className="mt-2 w-full resize-y rounded-xl border border-white/15 bg-slate-950/75 px-4 py-3 text-sm text-white placeholder-slate-500 transition-all focus:border-sky-400 focus:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-sky-400/25"
                   />
                   {fieldErrors.message && (
                     <p role="alert" className="mt-1.5 text-xs font-medium text-amber-300">
@@ -236,14 +283,16 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
                   </p>
                 )}
 
-                <button
+                <motion.button
                   type="submit"
                   disabled={isSending}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 via-sky-400 to-cyan-300 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/15 transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer sm:w-auto"
+                  whileHover={{ scale: 1.02, y: -1 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="cta-glow inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 via-sky-400 to-cyan-300 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/15 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer sm:w-auto"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   {isSending ? 'Sending to Harsh...' : 'Send Message to Harsh'}
-                </button>
+                </motion.button>
               </form>
               )}
             </div>
@@ -255,13 +304,13 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
 
           <div className="glass-surface flex flex-col justify-between rounded-3xl p-7 sm:p-8 lg:col-span-5">
             <div>
-              <p className="font-mono text-xs text-amber-300">Direct Channels</p>
+              <p className="font-mono text-xs font-medium text-amber-300">Direct Channels</p>
               <h3 className="font-display mt-2 text-2xl font-bold text-white">
                 Reach Harsh Directly
               </h3>
 
               <div className="mt-6 space-y-3">
-                <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-slate-950/60 p-4">
+                <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-slate-950/60 p-4 transition-colors hover:border-sky-400/35">
                   <div className="min-w-0">
                     <p className="text-xs text-slate-400">Gmail</p>
                     <a
@@ -362,7 +411,7 @@ export function ContactSection({ emailInputRef }: ContactSectionProps) {
 
             <GwaliorClock />
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

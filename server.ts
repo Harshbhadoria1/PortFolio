@@ -102,7 +102,7 @@ function securityHeadersMiddleware(_req: Request, res: Response, next: NextFunct
     "frame-src 'self'",
     "object-src 'self'",
     "base-uri 'self'",
-    "frame-ancestors 'self' https://aistudio.google.com https://*.google.com https://*.googleusercontent.com https://*.run.app",
+    "frame-ancestors 'self'",
   ].join('; ');
 
   res.setHeader('Content-Security-Policy', csp);
@@ -193,13 +193,15 @@ async function trySendViaSmtp(senderEmail: string, message: string): Promise<boo
 
 async function tryRelayViaFormSubmit(senderEmail: string, message: string): Promise<boolean> {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 1500);
+  const timeout = setTimeout(() => controller.abort(), 5000);
   try {
     const response = await fetch(`https://formsubmit.co/ajax/${OWNER_EMAIL}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
+        Origin: 'https://port-folio-gold-eight-66.vercel.app',
+        Referer: 'https://port-folio-gold-eight-66.vercel.app/',
       },
       body: JSON.stringify({
         email: senderEmail,
@@ -209,7 +211,9 @@ async function tryRelayViaFormSubmit(senderEmail: string, message: string): Prom
       }),
       signal: controller.signal,
     });
-    return response.ok;
+    const text = await response.text();
+    const parsed = JSON.parse(text);
+    return parsed?.success === 'true' || parsed?.success === true;
   } catch {
     return false;
   } finally {

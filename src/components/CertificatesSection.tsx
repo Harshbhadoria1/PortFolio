@@ -57,9 +57,9 @@ export function CertificatesSection() {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-xs text-emerald-300">Verified Credentials</p>
-            <h2 className="font-hero mt-2 text-3xl font-extrabold tracking-tight text-white text-balance sm:text-4xl">
+            <h2 className="font-hero mt-2 text-[1.85rem] font-bold leading-[1.2] text-white text-balance sm:text-4xl">
               Industry{' '}
-              <span className="font-editorial shimmer-text text-4xl font-normal italic sm:text-5xl">
+              <span className="font-editorial shimmer-text text-[2.2rem] font-normal italic sm:text-[2.95rem]">
                 certifications
               </span>{' '}
               across Cloud, Data &amp; ITIL.
@@ -101,7 +101,13 @@ export function CertificatesSection() {
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {visibleCerts.map((cert) => {
             const style = getIssuerStyle(cert.issuer);
             return (
@@ -163,7 +169,7 @@ export function CertificatesSection() {
               </article>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

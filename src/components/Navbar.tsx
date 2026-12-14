@@ -34,7 +34,7 @@ export function Navbar({ onHireClick }: NavbarProps) {
 
           <a
             href="#top"
-            className="inline-flex items-center gap-3 font-hero text-lg font-extrabold tracking-tight text-white transition-colors hover:text-emerald-300 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 rounded-md"
+            className="inline-flex items-center gap-3 font-hero text-lg font-bold text-white transition-colors hover:text-emerald-300 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 rounded-md"
           >
             <AnimatedLogo size="sm" />
             <span>{HARSH_PROFILE.name}</span>
@@ -62,7 +62,7 @@ export function Navbar({ onHireClick }: NavbarProps) {
               whileHover={{ scale: 1.04, y: -1 }}
               whileTap={{ scale: 0.96 }}
               onClick={onHireClick}
-              className="hidden sm:inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-emerald-400 to-sky-400 px-4 py-2 text-sm font-bold text-slate-950 transition-opacity hover:opacity-95 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
+              className="cta-glow hidden sm:inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-emerald-400 to-sky-400 px-4 py-2 text-sm font-bold text-slate-950 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
             >
               Hire Harsh
             </motion.button>

@@ -79,9 +79,9 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-xs text-emerald-300">Featured Projects</p>
-            <h2 className="font-hero mt-2 text-3xl font-extrabold tracking-tight text-white text-balance sm:text-4xl lg:text-[2.65rem]">
+            <h2 className="font-hero mt-2 text-[1.85rem] font-bold leading-[1.2] text-white text-balance sm:text-4xl lg:text-[2.65rem]">
               Data pipelines,{' '}
-              <span className="font-editorial shimmer-text text-4xl font-normal italic sm:text-5xl">
+              <span className="font-editorial shimmer-text text-[2.2rem] font-normal italic sm:text-[2.95rem]">
                 ML models
               </span>{' '}
               &amp; production builds.
@@ -243,9 +243,9 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
         <div id="playground" className="mt-14 scroll-mt-24">
           <div className="mb-8">
             <p className="font-mono text-xs text-amber-300">Interactive Labs</p>
-            <h2 className="font-hero mt-2 text-3xl font-extrabold tracking-tight text-white text-balance sm:text-4xl">
+            <h2 className="font-hero mt-2 text-[1.85rem] font-bold leading-[1.2] text-white text-balance sm:text-4xl">
               Explore live{' '}
-              <span className="font-editorial shimmer-text text-4xl font-normal italic sm:text-5xl">
+              <span className="font-editorial shimmer-text text-[2.2rem] font-normal italic sm:text-[2.95rem]">
                 simulations
               </span>{' '}
               &amp; mini-tools.

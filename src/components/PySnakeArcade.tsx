@@ -295,7 +295,7 @@ export function PySnakeArcade() {
                   <Gamepad2 className="h-3.5 w-3.5" aria-hidden="true" />
                   Mini Break Arcade
                 </p>
-                <h2 className="font-hero mt-1.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                <h2 className="font-hero mt-2 text-2xl font-bold leading-[1.2] text-white sm:text-3xl">
                   PySnake{' '}
                   <span className="font-editorial shimmer-text text-3xl font-normal italic sm:text-4xl">
                     Data Hunter

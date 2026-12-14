@@ -131,13 +131,13 @@ export function HeroSection({ onOpenResume, auroraTheme, onChangeTheme }: HeroSe
                 </div>
               </div>
 
-              <h1 className="font-hero mt-5 text-[1.8rem] font-extrabold leading-[1.15] tracking-tight text-white text-balance sm:text-4xl lg:text-[2.55rem] lg:leading-[1.12]">
+              <h1 className="font-hero mt-5 text-[1.95rem] font-bold leading-[1.2] text-white text-balance sm:text-4xl lg:text-[2.7rem]">
                 Turning raw{' '}
-                <span className="font-editorial shimmer-text text-[2.15rem] font-normal italic sm:text-[2.75rem] lg:text-[3rem]">
+                <span className="font-editorial shimmer-text text-[2.3rem] font-normal italic sm:text-[2.9rem] lg:text-[3.25rem]">
                   datasets
                 </span>{' '}
                 into reliable{' '}
-                <span className="font-editorial bg-gradient-to-r from-amber-200 via-rose-200 to-violet-300 bg-clip-text text-[2.15rem] font-normal italic text-transparent sm:text-[2.75rem] lg:text-[3rem]">
+                <span className="font-editorial bg-gradient-to-r from-amber-200 via-sky-200 to-violet-300 bg-clip-text text-[2.3rem] font-normal italic text-transparent sm:text-[2.9rem] lg:text-[3.25rem]">
                   insights
                 </span>{' '}
                 &amp; ML systems.
@@ -193,9 +193,9 @@ export function HeroSection({ onOpenResume, auroraTheme, onChangeTheme }: HeroSe
               <div className="flex flex-wrap items-center gap-3">
                 <motion.a
                   href="#projects"
-                  whileHover={{ scale: 1.04, y: -2 }}
-                  whileTap={{ scale: 0.96 }}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 via-sky-400 to-cyan-300 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/15 transition-opacity hover:opacity-95 whitespace-nowrap shrink-0"
+                  whileHover={{ scale: 1.03, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="cta-glow inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 via-sky-400 to-cyan-300 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/15 whitespace-nowrap shrink-0"
                 >
                   Explore Projects
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

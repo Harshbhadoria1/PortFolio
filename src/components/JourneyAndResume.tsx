@@ -12,9 +12,9 @@ export function JourneyAndResume({ onOpenResume }: JourneyAndResumeProps) {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-xs text-emerald-300">Academic &amp; Engineering Journey</p>
-            <h2 className="font-hero mt-2 text-3xl font-extrabold tracking-tight text-white text-balance sm:text-4xl">
+            <h2 className="font-hero mt-2 text-[1.85rem] font-bold leading-[1.2] text-white text-balance sm:text-4xl">
               From Gwalior classrooms to{' '}
-              <span className="font-editorial shimmer-text text-4xl font-normal italic sm:text-5xl">
+              <span className="font-editorial shimmer-text text-[2.2rem] font-normal italic sm:text-[2.95rem]">
                 production
               </span>{' '}
               shipping.
@@ -44,7 +44,7 @@ export function JourneyAndResume({ onOpenResume }: JourneyAndResumeProps) {
             <a
               href={HARSH_PROFILE.resumePdfUrl}
               download="Harsh_Bhadoria_Resume.pdf"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-sky-400 px-3.5 py-2.5 text-xs font-bold text-slate-950 transition-opacity hover:opacity-95 whitespace-nowrap shrink-0"
+              className="cta-glow inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-sky-400 px-3.5 py-2.5 text-xs font-bold text-slate-950 whitespace-nowrap shrink-0"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               Download PDF
